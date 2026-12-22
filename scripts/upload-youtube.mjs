@@ -14,7 +14,13 @@ function requireEnv(name) {
   return value;
 }
 
-async function downloadFromKora(fileId, destPath) {
+function extractKoraFileId(raw) {
+  const match = raw.match(/\/files\/([^/?#]+)/i);
+  return match ? decodeURIComponent(match[1]) : raw.trim();
+}
+
+async function downloadFromKora(rawFileIdOrUrl, destPath) {
+  const fileId = extractKoraFileId(rawFileIdOrUrl);
   const koraApiKey = process.env.KORA_API_KEY?.trim();
   const headers = { Accept: "*/*" };
   if (koraApiKey) {
@@ -194,10 +200,11 @@ Sumber Data: ITDP Indonesia (2024) & Data Primer Survei 56 Mahasiswa Aktif Telko
 @dcs_telu @telkomuniversity #SDGS12 #SDGs12 #kampusberdampak #Pancasila #TransportasiUmum #MobilitasJakarta #TelkomUniversityJakarta`;
 
 const DEFAULT_TAGS =
-  "pancasila,telkom university jakarta,dcs_telu,sdgs12,kampusberdampak,transportasi umum jakarta,mobilitas jakarta,transjakarta,krl commuter line,mrt jakarta,itdp indonesia 2024,sdg 9,sdg 13,sdg 17,kelompok 6";
+  "pancasila,telkom university jakarta,transportasi umum jakarta,mobilitas jakarta,sdgs12,kampusberdampak,kelompok 6";
 
 async function main() {
-  const koraFileId = requireEnv("KORA_FILE_ID");
+  const rawKoraInput = requireEnv("KORA_FILE_ID");
+  const koraFileId = extractKoraFileId(rawKoraInput);
   const credentials = resolveCredentials();
 
   const title = process.env.YT_TITLE?.trim() || DEFAULT_TITLE;

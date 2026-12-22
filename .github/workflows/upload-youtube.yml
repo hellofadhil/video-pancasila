@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       kora_file_id:
-        description: "File ID di Kora Drive"
+        description: "Link Kora Drive (/files/.../view) atau File ID"
         required: true
         type: string
-        default: "0bb3ff53-1172-47e1-9a02-e7e0e3480b4b"
+        default: "https://api-drive.baselab.web.id/files/0bb3ff53-1172-47e1-9a02-e7e0e3480b4b/view"
       title:
         description: "Judul video YouTube (maks 100 karakter)"
         required: true
@@ -22,7 +22,7 @@ on:
         description: "Tag dipisah koma"
         required: false
         type: string
-        default: "pancasila,telkom university jakarta,dcs_telu,sdgs12,kampusberdampak,transportasi umum jakarta,mobilitas jakarta,transjakarta,krl commuter line,mrt jakarta,itdp indonesia 2024,sdg 9,sdg 13,sdg 17,kelompok 6"
+        default: "pancasila,telkom university jakarta,transportasi umum jakarta,mobilitas jakarta,sdgs12,kampusberdampak,kelompok 6"
       privacy_status:
         description: "Status privasi YouTube (app API baru bisa otomatis terkunci ke private)"
         required: true
