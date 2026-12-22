@@ -1,0 +1,67 @@
+name: Upload Kora to YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      kora_file_id:
+        description: "File ID di Kora Drive (dari response upload / dashboard)"
+        required: true
+        type: string
+      title:
+        description: "Judul video YouTube (maks 100 karakter)"
+        required: true
+        type: string
+        default: "Mobilitas Jakarta & Realita Transportasi Publik — Kelompok 6 Telkom University Jakarta"
+      description:
+        description: "Deskripsi video YouTube"
+        required: false
+        type: string
+        default: "Tugas Besar Pancasila — Kelompok 6 Telkom University Jakarta. Studi kasus mobilitas perkotaan, survei 56 mahasiswa aktif, perspektif Sila ke-2 & ke-5, serta langkah strategis SDG 9, 13, dan 17."
+      tags:
+        description: "Tag dipisah koma"
+        required: false
+        type: string
+        default: "pancasila,telkom university jakarta,transportasi umum,jakarta,sdgs"
+      privacy_status:
+        description: "Status privasi YouTube (app API baru bisa otomatis terkunci ke private)"
+        required: true
+        type: choice
+        default: "unlisted"
+        options:
+          - unlisted
+          - private
+          - public
+      category_id:
+        description: "Kategori YouTube (27 = Education)"
+        required: false
+        type: string
+        default: "27"
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download from Kora Drive & Upload to YouTube
+        env:
+          KORA_API_KEY: ${{ secrets.KORA_API_KEY }}
+          KORA_FILE_ID: ${{ inputs.kora_file_id }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YT_TITLE: ${{ inputs.title }}
+          YT_DESCRIPTION: ${{ inputs.description }}
+          YT_TAGS: ${{ inputs.tags }}
+          YT_PRIVACY_STATUS: ${{ inputs.privacy_status }}
+          YT_CATEGORY_ID: ${{ inputs.category_id }}
+        run: |
+          node scripts/upload-youtube.mjs
