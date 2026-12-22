@@ -1,0 +1,136 @@
+<!doctype html>
+<html
+  lang="id"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"color-paper","type":"color","label":"Kertas Hangat","default":"#F5F1EA"},
+    {"id":"color-slate","type":"color","label":"Slate Gelap","default":"#141923"},
+    {"id":"color-ink","type":"color","label":"Teks Gelap","default":"#171C24"},
+    {"id":"color-transit","type":"color","label":"Hijau Zamrud / Transum","default":"#1F7A63"},
+    {"id":"color-traffic","type":"color","label":"Merah Telkom / Peringatan","default":"#C83232"},
+    {"id":"color-gold","type":"color","label":"Emas Hangat / Pancasila","default":"#D99B26"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Outfit"},
+    {"id":"font-serif","type":"string","label":"Editorial Serif","default":"Playfair Display"},
+    {"id":"font-body","type":"string","label":"Body Font","default":"Open Sans"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Mobilitas Jakarta &amp; Realita Transportasi Publik — Kelompok 6</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-paper: #f5f1ea;
+        --color-slate: #141923;
+        --color-ink: #171c24;
+        --color-transit: #1f7a63;
+        --color-traffic: #c83232;
+        --color-gold: #d99b26;
+        --font-display: "Outfit", sans-serif;
+        --font-serif: "Playfair Display", Georgia, serif;
+        --font-body: "Open Sans", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-slate);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="320.5"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Lane 0: Editorial Documentary Scenes (100% Real Adobe Podcast enhanced-v2 VO) -->
+      <div id="scene-0-intro" data-composition-id="scene-0-intro" data-composition-src="compositions/scene-0-intro.html" data-start="0" data-duration="22.8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-0b-jeda" data-composition-id="scene-0b-jeda" data-composition-src="compositions/scene-0b-jeda.html" data-start="22.8" data-duration="1.8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-1-jakarta" data-composition-id="scene-1-jakarta" data-composition-src="compositions/scene-1-jakarta.html" data-start="24.6" data-duration="10.95" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-2-itdp" data-composition-id="scene-2-itdp" data-composition-src="compositions/scene-2-itdp.html" data-start="35.55" data-duration="25.05" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-3-kampus" data-composition-id="scene-3-kampus" data-composition-src="compositions/scene-3-kampus.html" data-start="60.6" data-duration="32.2" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-4-moda" data-composition-id="scene-4-moda" data-composition-src="compositions/scene-4-moda.html" data-start="92.8" data-duration="11.1" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-5-lingkungan" data-composition-id="scene-5-lingkungan" data-composition-src="compositions/scene-5-lingkungan.html" data-start="103.9" data-duration="25.9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-7-pancasila" data-composition-id="scene-7-pancasila" data-composition-src="compositions/scene-7-pancasila.html" data-start="129.8" data-duration="19.45" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-8-sdg9" data-composition-id="scene-8-sdg9" data-composition-src="compositions/scene-8-sdg9.html" data-start="149.25" data-duration="19.3" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-9-sdg13" data-composition-id="scene-9-sdg13" data-composition-src="compositions/scene-9-sdg13.html" data-start="168.55" data-duration="10.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-10-sdg17" data-composition-id="scene-10-sdg17" data-composition-src="compositions/scene-10-sdg17.html" data-start="178.55" data-duration="16.45" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-11-wawancara" data-composition-id="scene-11-wawancara" data-composition-src="compositions/scene-11-wawancara.html" data-start="195.0" data-duration="32.8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-12-proses" data-composition-id="scene-12-proses" data-composition-src="compositions/scene-12-proses.html" data-start="227.8" data-duration="46.8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-13-kesimpulan" data-composition-id="scene-13-kesimpulan" data-composition-src="compositions/scene-13-kesimpulan.html" data-start="274.6" data-duration="38.9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-15-endcard" data-composition-id="scene-15-endcard" data-composition-src="compositions/scene-15-endcard.html" data-start="313.5" data-duration="7.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+
+      <!-- Lane 1: Synced Verbatim Captions (aligned to all 10 real enhanced-v2 VO clips) -->
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="320.5" data-track-index="1" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index: 50"></div>
+
+      <!-- Lane 2: 100% Real Adobe Podcast enhanced-v2 Voiceovers (flat gain matched to -18.5 dB mean, zero EQ/denoise/compressor) -->
+      <audio id="vo-p1-1" class="clip" src="assets/audio/processed/p1-1.m4a" data-start="24.6" data-duration="35.65" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-p1-2" class="clip" src="assets/audio/processed/p1-2.m4a" data-start="60.6" data-duration="31.94" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-p1-3" class="clip" src="assets/audio/processed/p1-3.m4a" data-start="92.8" data-duration="36.63" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-p2-1" class="clip" src="assets/audio/processed/p2-1.m4a" data-start="129.8" data-duration="19.2" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-p2-1b" class="clip" src="assets/audio/processed/p2-1b.m4a" data-start="149.25" data-duration="19.05" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-p2-2" class="clip" src="assets/audio/processed/p2-2.m4a" data-start="168.55" data-duration="9.75" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-p2-3" class="clip" src="assets/audio/processed/p2-3.m4a" data-start="178.55" data-duration="16.02" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-p3-1" class="clip" src="assets/audio/processed/p3-1.m4a" data-start="195.0" data-duration="32.51" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-p3-2" class="clip" src="assets/audio/processed/p3-2.m4a" data-start="227.8" data-duration="46.51" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-p3-3" class="clip" src="assets/audio/processed/p3-3.m4a" data-start="274.6" data-duration="38.41" data-volume="1" data-track-index="2"></audio>
+
+      <!-- Optional BGM slot: drop an ambient documentary track at assets/audio/bgm.mp3 and uncomment below
+      <audio id="bgm-doc" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="320.5" data-volume="0.08" data-fade-in="1.2" data-fade-out="2.0" data-track-index="4"></audio>
+      -->
+
+      <!-- Lane 3: Subtle Sound Effects Synced to Scene Cuts & Data Payoffs (silent during black title card scene-0b-jeda) -->
+      <audio id="sfx-pop-1068" class="clip" src="assets/sfx/pop.mp3" data-start="30.1" data-duration="0.72" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s1-s2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="35.4" data-duration="0.57" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-pop-modes" class="clip" src="assets/sfx/pop.mp3" data-start="39.8" data-duration="0.72" data-volume="0.18" data-track-index="3"></audio>
+      <audio id="sfx-ping-10pct" class="clip" src="assets/sfx/ping.mp3" data-start="49.0" data-duration="1.32" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-ping-55pct" class="clip" src="assets/sfx/ping.mp3" data-start="57.8" data-duration="1.32" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s2-s3" class="clip" src="assets/sfx/whoosh.mp3" data-start="60.45" data-duration="0.57" data-volume="0.22" data-track-index="3"></audio>
+      <audio id="sfx-pop-56" class="clip" src="assets/sfx/pop.mp3" data-start="75.8" data-duration="0.72" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-click-km" class="clip" src="assets/sfx/click-soft.mp3" data-start="83.2" data-duration="0.37" data-volume="0.22" data-track-index="3"></audio>
+      <audio id="sfx-click-time" class="clip" src="assets/sfx/click-soft.mp3" data-start="87.2" data-duration="0.37" data-volume="0.22" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s3-s4" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="92.65" data-duration="0.57" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-pop-tarif" class="clip" src="assets/sfx/pop.mp3" data-start="100.1" data-duration="0.72" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-pop-aman" class="clip" src="assets/sfx/pop.mp3" data-start="101.8" data-duration="0.72" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s4-s5" class="clip" src="assets/sfx/whoosh.mp3" data-start="103.75" data-duration="0.57" data-volume="0.22" data-track-index="3"></audio>
+      <audio id="sfx-chime-myth" class="clip" src="assets/sfx/chime.mp3" data-start="126.5" data-duration="2.5" data-volume="0.16" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s5-s7" class="clip" src="assets/sfx/whoosh.mp3" data-start="129.65" data-duration="0.57" data-volume="0.22" data-track-index="3"></audio>
+      <audio id="sfx-ping-sila5" class="clip" src="assets/sfx/ping.mp3" data-start="139.6" data-duration="1.32" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s7-s8" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="149.1" data-duration="0.57" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-pop-sdg9" class="clip" src="assets/sfx/pop.mp3" data-start="158.45" data-duration="0.72" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s8-s9" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="168.4" data-duration="0.57" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-click-sdg13" class="clip" src="assets/sfx/click-soft.mp3" data-start="172.15" data-duration="0.37" data-volume="0.22" data-track-index="3"></audio>
+      <audio id="sfx-pop-insentif" class="clip" src="assets/sfx/pop.mp3" data-start="174.15" data-duration="0.72" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s9-s10" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="178.4" data-duration="0.57" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-chime-sdg17" class="clip" src="assets/sfx/chime.mp3" data-start="191.35" data-duration="2.5" data-volume="0.16" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s10-s11" class="clip" src="assets/sfx/whoosh.mp3" data-start="194.85" data-duration="0.57" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-spot1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="209.45" data-duration="0.57" data-volume="0.18" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-spot2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="217.33" data-duration="0.57" data-volume="0.18" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-s11-s12" class="clip" src="assets/sfx/whoosh.mp3" data-start="227.65" data-duration="0.57" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-click-p2" class="clip" src="assets/sfx/click-soft.mp3" data-start="251.25" data-duration="0.37" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-click-p3" class="clip" src="assets/sfx/click-soft.mp3" data-start="255.45" data-duration="0.37" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-click-p4" class="clip" src="assets/sfx/click-soft.mp3" data-start="262.05" data-duration="0.37" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-chime-end" class="clip" src="assets/sfx/chime.mp3" data-start="313.6" data-duration="2.5" data-volume="0.18" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

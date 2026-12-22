@@ -1,0 +1,275 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141923;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #f4f1ec;
+    }
+    .s11-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(244, 241, 236, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 241, 236, 0.03) 1px, transparent 1px);
+      background-size: 120px 120px;
+      pointer-events: none;
+    }
+    .s11-stage { position: absolute; inset: 0; z-index: 4; }
+    .s11-header {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 46px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid rgba(244, 241, 236, 0.16);
+      padding-bottom: 12px;
+    }
+    .s11-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #d99b26;
+      margin-bottom: 4px;
+    }
+    .s11-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 44px;
+      font-weight: 700;
+      color: #f4f1ec;
+    }
+    .s11-focus-pill {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 700;
+      color: #f4f1ec;
+      background: rgba(217, 155, 38, 0.22);
+      border: 1px solid rgba(217, 155, 38, 0.6);
+      padding: 8px 18px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+    /* Crisp 2x2 true-16:9 interview video wall */
+    .s11-grid {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 170px;
+      height: 750px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 22px 26px;
+    }
+    .s11-cell {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d1118;
+      border: 4px solid #1f7a63;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .s11-cell.s11-pribadi {
+      border-color: #c83232;
+    }
+    .s11-cell-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      z-index: 1;
+    }
+    /* Bottom-only gradient so faces stay bright and clear */
+    .s11-cell-bottom-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 110px;
+      background: linear-gradient(to top, rgba(14, 18, 26, 0.88) 0%, rgba(14, 18, 26, 0.35) 55%, rgba(14, 18, 26, 0) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    /* Animated dim overlay for non-spotlighted row */
+    .s11-dim-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 16, 24, 0.72);
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .s11-badge {
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      z-index: 5;
+      background: rgba(20, 25, 35, 0.9);
+      border-left: 5px solid #22c55e;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 19px;
+      font-weight: 700;
+      color: #86efac;
+      letter-spacing: 0.04em;
+    }
+    .s11-pribadi .s11-badge {
+      border-left-color: #ef4444;
+      color: #fca5a5;
+    }
+    .s11-dist-chip {
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      z-index: 5;
+      background: #1f7a63;
+      color: #f4f1ec;
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 20px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .s11-pribadi .s11-dist-chip { background: #c83232; }
+  </style>
+
+  <div id="root" data-composition-id="scene-11-wawancara" data-duration="32.8" data-fps="30" data-width="1920" data-height="1080">
+    <div class="s11-grid-bg" data-layout-ignore="true"></div>
+
+    <div id="s11-stage" class="s11-stage">
+      <div id="s11-header" class="s11-header">
+        <div>
+          <div class="s11-kicker">BABAK 3 · VALIDASI LAPANGAN</div>
+          <h2 class="s11-title">Wawancara Mahasiswa</h2>
+        </div>
+        <div id="s11-focus-pill" class="s11-focus-pill">4 NARASUMBER · DOKUMENTASI ASLI</div>
+      </div>
+
+      <div class="s11-grid">
+        <!-- Slot A: Transum 1 (outdoor campus, 26.46s slowed 0.78x to cover 32.8s cleanly) -->
+        <div id="s11-a" class="s11-cell">
+          <video
+            id="s11-vid-a"
+            class="clip s11-cell-video"
+            src="assets/wawancara/transum-1.mp4"
+            data-start="0"
+            data-duration="32.8"
+            data-media-start="0"
+            data-playback-rate="0.78"
+            data-track-index="0"
+            muted
+            playsinline
+          ></video>
+          <div class="s11-cell-bottom-scrim" data-layout-ignore="true"></div>
+          <div id="s11-dim-a" class="s11-dim-mask" data-layout-ignore="true"></div>
+          <div class="s11-dist-chip">&gt; 20 km</div>
+          <div class="s11-badge">PENGGUNA TRANSUM · 01</div>
+        </div>
+
+        <!-- Slot B: Transum 2 (indoor cafe, 27.07s slowed 0.80x to cover 32.8s cleanly) -->
+        <div id="s11-b" class="s11-cell">
+          <video
+            id="s11-vid-b"
+            class="clip s11-cell-video"
+            src="assets/wawancara/transum-2-s11.mp4"
+            data-start="0"
+            data-duration="32.8"
+            data-media-start="0"
+            data-playback-rate="0.80"
+            data-track-index="1"
+            muted
+            playsinline
+          ></video>
+          <div class="s11-cell-bottom-scrim" data-layout-ignore="true"></div>
+          <div id="s11-dim-b" class="s11-dim-mask" data-layout-ignore="true"></div>
+          <div class="s11-dist-chip">&gt; 20 km</div>
+          <div class="s11-badge">PENGGUNA TRANSUM · 02</div>
+        </div>
+
+        <!-- Slot C: Pribadi 1 (27.07s slowed 0.80x to cover 32.8s cleanly) -->
+        <div id="s11-c" class="s11-cell s11-pribadi">
+          <video
+            id="s11-vid-c"
+            class="clip s11-cell-video"
+            src="assets/wawancara/pribadi-1-trimmed.mp4"
+            data-start="0"
+            data-duration="32.8"
+            data-media-start="0"
+            data-playback-rate="0.80"
+            data-track-index="2"
+            muted
+            playsinline
+          ></video>
+          <div class="s11-cell-bottom-scrim" data-layout-ignore="true"></div>
+          <div id="s11-dim-c" class="s11-dim-mask" data-layout-ignore="true"></div>
+          <div class="s11-dist-chip">Lebih Dekat</div>
+          <div class="s11-badge">KENDARAAN PRIBADI · 01</div>
+        </div>
+
+        <!-- Slot D: Pribadi 2 (24.37s slowed 0.73x to cover 32.8s cleanly) -->
+        <div id="s11-d" class="s11-cell s11-pribadi">
+          <video
+            id="s11-vid-d"
+            class="clip s11-cell-video"
+            src="assets/wawancara/pribadi-2.mp4"
+            data-start="0"
+            data-duration="32.8"
+            data-media-start="0"
+            data-playback-rate="0.73"
+            data-track-index="3"
+            muted
+            playsinline
+          ></video>
+          <div class="s11-cell-bottom-scrim" data-layout-ignore="true"></div>
+          <div id="s11-dim-d" class="s11-dim-mask" data-layout-ignore="true"></div>
+          <div class="s11-dist-chip">Lebih Dekat</div>
+          <div class="s11-badge">KENDARAAN PRIBADI · 02</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var focusPill = document.getElementById("s11-focus-pill");
+
+      tl.fromTo("#s11-header", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0);
+      tl.fromTo("#s11-a", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out" }, 0.15);
+      tl.fromTo("#s11-b", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out" }, 0.38);
+      tl.fromTo("#s11-c", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out" }, 0.61);
+      tl.fromTo("#s11-d", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out" }, 0.84);
+
+      // Spotlight 1: Transum > 20 km (p3-1 ~14.45s)
+      tl.set(focusPill, { textContent: "FOKUS: TRANSUM (> 20 KM)" }, 14.45);
+      tl.to(["#s11-dim-c", "#s11-dim-d"], { opacity: 1, duration: 0.45, ease: "power2.out" }, 14.45);
+      tl.to(["#s11-c", "#s11-d"], { scale: 0.975, duration: 0.45, ease: "power2.out" }, 14.45);
+      tl.to(["#s11-a", "#s11-b"], { scale: 1.018, borderColor: "#4ADE80", duration: 0.45, ease: "power2.out" }, 14.45);
+
+      // Spotlight 2: Kendaraan Pribadi · Lebih Dekat (p3-1 ~22.33s)
+      tl.set(focusPill, { textContent: "FOKUS: KENDARAAN PRIBADI" }, 22.33);
+      tl.to(["#s11-dim-c", "#s11-dim-d"], { opacity: 0, duration: 0.45, ease: "power2.out" }, 22.33);
+      tl.to(["#s11-dim-a", "#s11-dim-b"], { opacity: 1, duration: 0.45, ease: "power2.out" }, 22.33);
+      tl.to(["#s11-a", "#s11-b"], { scale: 0.975, borderColor: "#1F7A63", duration: 0.45, ease: "power2.out" }, 22.33);
+      tl.to(["#s11-c", "#s11-d"], { scale: 1.018, borderColor: "#EF4444", duration: 0.45, ease: "power2.out" }, 22.33);
+
+      tl.to("#s11-stage", { opacity: 0, x: -30, duration: 0.22, ease: "power3.in" }, 32.55);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-11-wawancara"] = tl;
+    })();
+  </script>
+</template>

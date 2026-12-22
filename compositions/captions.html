@@ -1,0 +1,187 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+    }
+    .cap-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 84px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 180px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-box {
+      background: rgba(20, 25, 35, 0.92);
+      color: #f4f1ec;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.005em;
+      text-align: center;
+      padding: 10px 26px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 241, 236, 0.16);
+      max-width: 1360px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="captions"
+    data-duration="320.5"
+    data-fps="30"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div
+      id="cap-stage-clip"
+      class="cap-stage clip"
+      data-start="0"
+      data-duration="320.5"
+      data-track-index="0"
+    ></div>
+  </div>
+
+  <script>
+    (function () {
+      var stage = document.getElementById("cap-stage-clip");
+      // Verbatim script captions aligned to silencedetect of ALL 10 real enhanced-v2 VO clips:
+      // p1-1 @ 24.60, p1-2 @ 60.60, p1-3 @ 92.80
+      // p2-1 @ 129.80, p2-1b @ 149.25, p2-2 @ 168.55, p2-3 @ 178.55
+      // p3-1 @ 195.00, p3-2 @ 227.80, p3-3 @ 274.60
+      var CUES = [
+        // Scene 1: Jakarta & Kemacetan (p1-1: 24.60 -> 35.55)
+        { s: 24.81, e: 28.32, t: "Jakarta merupakan ibu kota Indonesia" },
+        { s: 28.51, e: 31.00, t: "yang memiliki jumlah penduduk kurang lebih 10,68 juta jiwa." },
+        { s: 31.44, e: 35.17, t: "Jakarta sering terkenal macet karena tingginya volume kendaraan pribadi." },
+
+        // Scene 2: ITDP 2024 (p1-1: 35.55 -> 60.25)
+        { s: 35.99, e: 39.70, t: "Data menunjukkan, meski infrastruktur transportasi umum seperti" },
+        { s: 39.75, e: 42.35, t: "TransJakarta, KRL Commuter Line," },
+        { s: 42.77, e: 45.47, t: "JakLingko, MRT, dan LRT terus berkembang," },
+        { s: 46.11, e: 50.34, t: "pangsa pengguna transportasi publik di Jakarta baru sekitar 10%." },
+        { s: 51.33, e: 55.39, t: "Menurut data ITDP Indonesia tahun 2024," },
+        { s: 56.00, e: 59.94, t: "angka ini masih jauh dari target ideal sebesar 55%." },
+
+        // Scene 3: Studi Kasus Tel-U Jakarta (p1-2: 60.60 -> 92.54)
+        { s: 60.96, e: 65.57, t: "Kondisi serupa terlihat di kalangan mahasiswa Telkom University Jakarta," },
+        { s: 65.93, e: 72.87, t: "di mana 42,9% masih mengandalkan kendaraan pribadi untuk perjalanan harian." },
+        { s: 73.89, e: 79.49, t: "Untuk memahami alasannya, dilakukan penelitian terhadap 56 mahasiswa aktif." },
+        { s: 80.58, e: 86.69, t: "Mayoritas responden merupakan komuter jarak jauh dengan jarak tempuh di atas 10 km," },
+        { s: 87.20, e: 92.35, t: "dan membutuhkan waktu perjalanan lebih dari 30 menit hingga lebih dari 1 jam." },
+
+        // Scene 4: Pilihan Moda (p1-3: 92.80 -> 103.90)
+        { s: 93.00, e: 99.10, t: "Sebagian besar mahasiswa menggunakan transportasi umum yang didominasi TransJakarta dan KRL," },
+        { s: 99.80, e: 103.51, t: "karena terbantu oleh tarif yang terjangkau serta rasa aman yang cukup baik." },
+
+        // Scene 5: Mitos Terbantahkan (p1-3: 103.90 -> 129.43)
+        { s: 104.53, e: 110.61, t: "Menariknya, penelitian ini mematahkan anggapan bahwa pengguna kendaraan pribadi abai pada lingkungan." },
+        { s: 111.16, e: 116.51, t: "Sekitar 70,8% dari mereka mengaku peduli pada polusi udara" },
+        { s: 116.75, e: 119.08, t: "dan siap beralih jika fasilitasnya memadai." },
+        { s: 119.96, e: 123.34, t: "Angka ini sebanding dengan 68,8% pengguna transportasi umum" },
+        { s: 123.65, e: 129.07, t: "yang memilih angkutan publik demi menekan kemacetan dan polusi." },
+
+        // Scene 7: Pancasila (p2-1: 129.80 -> 149.00, exact fine-grained pauses)
+        { s: 130.63, e: 133.17, t: "Jika dilihat dari perspektif Pancasila," },
+        { s: 133.55, e: 136.40, t: "kesadaran mahasiswa untuk menjaga ruang hidup bersama" },
+        { s: 136.45, e: 139.03, t: "sebagai wujud sila kedua sebenarnya sudah tumbuh." },
+        { s: 139.44, e: 143.08, t: "Namun, tantangannya justru ada pada perwujudan sila kelima," },
+        { s: 143.54, e: 146.35, t: "yakni menghadirkan keadilan akses mobilitas" },
+        { s: 146.40, e: 148.69, t: "yang aman dan inklusif bagi semua." },
+
+        // Scene 8: 3 Langkah Strategis & SDG 9 (p2-1b: 149.25 -> 168.30, exact fine-grained pauses)
+        { s: 150.00, e: 151.88, t: "Untuk menjawab tantangan tersebut," },
+        { s: 152.27, e: 154.20, t: "ada tiga langkah strategis yang selaras" },
+        { s: 154.25, e: 156.46, t: "dengan tujuan pembangunan berkelanjutan." },
+        { s: 156.87, e: 159.10, t: "Pertama, mendukung SDG 9" },
+        { s: 159.15, e: 162.68, t: "dengan menyediakan layanan shuttle bus atau feeder kampus" },
+        { s: 163.06, e: 166.20, t: "menuju halte TransJakarta dan stasiun KRL" },
+        { s: 166.38, e: 168.20, t: "lengkap dengan trotoar yang aman." },
+
+        // Scene 9: SDG 13 (p2-2: 168.55 -> 178.30, exact fine-grained pauses)
+        { s: 168.96, e: 172.07, t: "Kedua, sejalan dengan SDG 13," },
+        { s: 172.26, e: 175.03, t: "perlu ada perbaikan ketepatan jadwal angkutan" },
+        { s: 175.16, e: 178.14, t: "serta program insentif ramah lingkungan di kampus." },
+
+        // Scene 10: SDG 17 (p2-3: 178.55 -> 194.57, exact fine-grained pauses)
+        { s: 179.02, e: 182.01, t: "Yang terakhir, melalui SDG 17," },
+        { s: 182.23, e: 184.70, t: "diperlukan kolaborasi antara kampus," },
+        { s: 184.75, e: 186.95, t: "pemerintah Provinsi DKI Jakarta," },
+        { s: 187.08, e: 189.32, t: "operator transportasi," },
+        { s: 189.53, e: 191.25, t: "dan organisasi mahasiswa" },
+        { s: 191.41, e: 194.17, t: "untuk menghadirkan subsidi tarif khusus mahasiswa." },
+
+        // Scene 11: Wawancara (p3-1: 195.00 -> 227.51, speech starts @ 195.80)
+        { s: 195.80, e: 199.97, t: "Data ini diperkuat oleh wawancara langsung terhadap beberapa mahasiswa," },
+        { s: 200.52, e: 204.01, t: "baik pengguna transportasi umum maupun kendaraan pribadi." },
+        { s: 205.03, e: 208.58, t: "Menariknya, pola jarak tempat tinggal kembali terlihat jelas." },
+        { s: 209.51, e: 213.76, t: "Mahasiswa yang memilih transportasi umum umumnya tinggal cukup jauh," },
+        { s: 214.04, e: 216.98, t: "bahkan lebih dari 20 km dari kampus." },
+        { s: 218.08, e: 222.89, t: "Sebaliknya, pengguna kendaraan pribadi cenderung tinggal relatif lebih dekat," },
+        { s: 223.28, e: 227.03, t: "sehingga dinilai lebih cepat dan praktis untuk perjalanan harian." },
+
+        // Scene 12: 4 Proses Pengumpulan Data (p3-2: 227.80 -> 274.31)
+        { s: 228.23, e: 230.70, t: "Untuk mendapatkan gambaran yang objektif," },
+        { s: 231.13, e: 235.81, t: "seluruh data tersebut dikumpulkan melalui empat proses yang telah kami lakukan." },
+        { s: 236.70, e: 242.24, t: "Dimulai dari survei daring kepada 56 mahasiswa aktif," },
+        { s: 242.75, e: 244.71, t: "untuk memetakan enam faktor," },
+        { s: 245.20, e: 250.04, t: "mulai dari biaya, waktu, kenyamanan, aksesibilitas, keamanan, hingga kesadaran lingkungan." },
+        { s: 251.43, e: 257.65, t: "Langkah ini dilengkapi dengan wawancara serta observasi lapangan di area parkir kampus cabang Daan Mogot," },
+        { s: 258.08, e: 261.17, t: "halte TransJakarta, dan stasiun KRL." },
+        { s: 262.05, e: 268.43, t: "Terakhir, proses ini ditutup dengan mengkaji berbagai referensi terkait" },
+        { s: 268.64, e: 272.76, t: "serta memotret langsung kondisi fasilitas dan kegiatan di lapangan." },
+
+        // Scene 13: Kesimpulan (p3-3: 274.60 -> 313.01)
+        { s: 274.65, e: 279.15, t: "Pada akhirnya, menggunakan transportasi umum maupun kendaraan pribadi" },
+        { s: 279.36, e: 283.22, t: "tetap menjadi pilihan masing-masing mahasiswa untuk bepergian ke kampus." },
+        { s: 284.00, e: 286.72, t: "Namun, pilihan itu tidak pernah berdiri sendiri," },
+        { s: 287.28, e: 291.52, t: "karena sangat dipengaruhi oleh jarak, waktu tempuh, biaya, hingga akses fasilitas yang tersedia." },
+        { s: 291.92, e: 295.84, t: "Dari video ini, kita bisa menyimpulkan" },
+        { s: 295.89, e: 301.13, t: "bahwa mahasiswa sebenarnya sudah peduli terhadap kemacetan dan polusi udara." },
+        { s: 301.90, e: 306.29, t: "Hanya saja, fasilitas dan akses di lapangan belum sepenuhnya memudahkan." },
+        { s: 307.07, e: 312.82, t: "Ketika fasilitas semakin memadai, masyarakat pun akan lebih mudah beralih menggunakan transportasi umum." }
+      ];
+
+      var tl = gsap.timeline({ paused: true });
+
+      CUES.forEach(function (cue, i) {
+        var s = cue.s;
+        var e = cue.e;
+        var wrap = document.createElement("div");
+        wrap.id = "cap-group-" + i;
+        wrap.className = "cap-group";
+        var box = document.createElement("div");
+        box.className = "cap-box";
+        box.textContent = cue.t;
+        wrap.appendChild(box);
+        stage.appendChild(wrap);
+
+        gsap.set(wrap, { opacity: 0, visibility: "hidden", y: 6 });
+        tl.set(wrap, { visibility: "visible" }, s);
+        tl.fromTo(wrap, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, s);
+        tl.to(wrap, { opacity: 0, y: -4, duration: 0.12, ease: "power2.in" }, Math.max(s + 0.16, e - 0.12));
+        tl.set(wrap, { opacity: 0, visibility: "hidden" }, e);
+      });
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

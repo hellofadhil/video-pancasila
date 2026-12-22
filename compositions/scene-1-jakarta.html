@@ -1,0 +1,382 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141923;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #f4f1ec;
+    }
+    .s1-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s1-scrim-a {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(20, 25, 35, 0.84) 0%, rgba(20, 25, 35, 0.58) 54%, rgba(20, 25, 35, 0.38) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .s1-scrim-b {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20, 25, 35, 0.78) 0%, rgba(20, 25, 35, 0.58) 50%, rgba(20, 25, 35, 0.82) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .s1-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+    }
+    /* Beat A: Aerial Jakarta + Editorial Title + 10,68 Juta Jiwa */
+    .s1-beat-a {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 118px;
+    }
+    .s1-kicker {
+      display: inline-block;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d99b26;
+      margin-bottom: 18px;
+    }
+    .s1-rule {
+      width: 560px;
+      height: 4px;
+      background: #c83232;
+      margin-bottom: 26px;
+      transform-origin: left center;
+    }
+    .s1-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 80px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #f4f1ec;
+      max-width: 1160px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    .s1-title-accent {
+      color: #f06558;
+    }
+    .s1-counter-panel {
+      position: absolute;
+      left: 140px;
+      top: 472px;
+      width: 720px;
+      background: rgba(20, 25, 35, 0.76);
+      border: 1px solid rgba(244, 241, 236, 0.2);
+      border-left: 8px solid #1f7a63;
+      border-radius: 12px;
+      padding: 32px 40px;
+    }
+    .s1-counter-label {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5eead4;
+      margin-bottom: 10px;
+    }
+    .s1-counter-row {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+    .s1-counter-num {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 110px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #f4f1ec;
+      min-width: 310px;
+    }
+    .s1-counter-unit {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 42px;
+      font-weight: 700;
+      color: #d99b26;
+    }
+    .s1-counter-sub {
+      margin-top: 12px;
+      font-size: 26px;
+      font-weight: 500;
+      color: #d9d3c7;
+    }
+    /* Beat B: Traffic Jam Footage + 60-Unit Red Vehicle Grid */
+    .s1-beat-b {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 110px;
+      bottom: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s1-b-header {
+      border-bottom: 2px solid rgba(244, 241, 236, 0.22);
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .s1-b-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: #f06558;
+      margin-bottom: 8px;
+    }
+    .s1-b-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 62px;
+      font-weight: 700;
+      color: #f4f1ec;
+      line-height: 1.08;
+    }
+    .s1-b-pill {
+      background: #c83232;
+      color: #f4f1ec;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+    }
+    .s1-grid-card {
+      background: rgba(20, 25, 35, 0.72);
+      border: 1px solid rgba(200, 50, 50, 0.5);
+      border-top: 6px solid #c83232;
+      border-radius: 12px;
+      padding: 34px 44px;
+      margin-top: 28px;
+    }
+    .s1-vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px 18px;
+      align-items: center;
+      justify-items: center;
+    }
+    .s1-veh-cell {
+      width: 82px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s1-grid-foot {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 26px;
+      color: #e6e0d5;
+      font-weight: 500;
+    }
+    .s1-grid-foot-accent {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      color: #f06558;
+      font-weight: 600;
+    }
+    .s1-fade-in {
+      position: absolute;
+      inset: 0;
+      background: #141923;
+      z-index: 12;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-1-jakarta" data-duration="10.95" data-fps="30" data-width="1920" data-height="1080">
+    <!-- B-roll A: Authentic Jakarta Semanggi drone aerial (0.0 -> 6.7s) -->
+    <video
+      id="s1-vid-drone"
+      class="clip s1-video"
+      src="assets/footage/pemandangan-jakarta-drone.mp4"
+      data-start="0"
+      data-duration="6.7"
+      data-media-start="2.0"
+      data-track-index="0"
+      muted
+      playsinline
+      style="z-index: 1"
+    ></video>
+
+    <!-- B-roll B: Authentic heavy Jakarta traffic jam (6.5 -> 10.95s) -->
+    <video
+      id="s1-vid-macet"
+      class="clip s1-video"
+      src="assets/footage/macet-jakarta-1.mp4"
+      data-start="6.5"
+      data-duration="4.45"
+      data-media-start="1.5"
+      data-track-index="0"
+      muted
+      playsinline
+      style="z-index: 1"
+    ></video>
+
+    <div id="s1-scrim-a" class="s1-scrim-a" data-layout-ignore="true"></div>
+    <div id="s1-scrim-b" class="s1-scrim-b" data-layout-ignore="true"></div>
+
+    <div id="s1-stage" class="s1-stage">
+      <!-- Beat A -->
+      <div id="s1-beat-a" class="s1-beat-a">
+        <div class="s1-kicker">BABAK 1 · KONTEKS MAKRO JAKARTA</div>
+        <div id="s1-rule" class="s1-rule"></div>
+        <h1 class="s1-title">
+          Mobilitas Jakarta &amp;<br />
+          <span class="s1-title-accent">Realita Transportasi Publik</span>
+        </h1>
+      </div>
+
+      <div id="s1-counter-panel" class="s1-counter-panel">
+        <div class="s1-counter-label">DKI JAKARTA · ESTIMASI PENDUDUK</div>
+        <div class="s1-counter-row">
+          <span id="s1-counter-num" class="s1-counter-num">0,00</span>
+          <span class="s1-counter-unit">Juta Jiwa</span>
+        </div>
+        <div class="s1-counter-sub">Beban mobilitas harian tinggi di kawasan metropolitan</div>
+      </div>
+
+      <!-- Beat B -->
+      <div id="s1-beat-b" class="s1-beat-b">
+        <div class="s1-b-header">
+          <div>
+            <div class="s1-b-kicker">REALITA LAPANGAN · KEMACETAN</div>
+            <h2 class="s1-b-title">Dominasi Kendaraan Pribadi</h2>
+          </div>
+          <div class="s1-b-pill">VOLUME TINGGI</div>
+        </div>
+        <div class="s1-grid-card">
+          <div id="s1-vehicle-grid" class="s1-vehicle-grid" data-layout-ignore="true"></div>
+          <div class="s1-grid-foot">
+            <span>Mobil dan sepeda motor memadati ruas jalan utama Jakarta setiap hari</span>
+            <span class="s1-grid-foot-accent">60 UNIT ILUSTRASI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s1-fade-in" class="s1-fade-in" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      var grid = document.getElementById("s1-vehicle-grid");
+      var NS = "http://www.w3.org/2000/svg";
+
+      function makeCar(color) {
+        var svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("viewBox", "0 0 80 42");
+        svg.setAttribute("width", "74");
+        svg.setAttribute("height", "38");
+        var body = document.createElementNS(NS, "path");
+        body.setAttribute("d", "M10 24 L18 11 L52 11 L62 21 L72 22 L72 32 L8 32 L8 24 Z");
+        body.setAttribute("fill", color);
+        var w1 = document.createElementNS(NS, "circle");
+        w1.setAttribute("cx", "22"); w1.setAttribute("cy", "33"); w1.setAttribute("r", "6"); w1.setAttribute("fill", "#F4F1EC");
+        var w2 = document.createElementNS(NS, "circle");
+        w2.setAttribute("cx", "58"); w2.setAttribute("cy", "33"); w2.setAttribute("r", "6"); w2.setAttribute("fill", "#F4F1EC");
+        svg.appendChild(body); svg.appendChild(w1); svg.appendChild(w2);
+        return svg;
+      }
+
+      function makeMoto(color) {
+        var svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("viewBox", "0 0 80 42");
+        svg.setAttribute("width", "74");
+        svg.setAttribute("height", "38");
+        var frame = document.createElementNS(NS, "path");
+        frame.setAttribute("d", "M16 30 L28 18 L44 18 L52 12 L58 14 L52 24 L62 30");
+        frame.setAttribute("fill", "none"); frame.setAttribute("stroke", color); frame.setAttribute("stroke-width", "5");
+        frame.setAttribute("stroke-linecap", "round"); frame.setAttribute("stroke-linejoin", "round");
+        var w1 = document.createElementNS(NS, "circle");
+        w1.setAttribute("cx", "18"); w1.setAttribute("cy", "31"); w1.setAttribute("r", "7");
+        w1.setAttribute("fill", "none"); w1.setAttribute("stroke", "#F4F1EC"); w1.setAttribute("stroke-width", "3.2");
+        var w2 = document.createElementNS(NS, "circle");
+        w2.setAttribute("cx", "60"); w2.setAttribute("cy", "31"); w2.setAttribute("r", "7");
+        w2.setAttribute("fill", "none"); w2.setAttribute("stroke", "#F4F1EC"); w2.setAttribute("stroke-width", "3.2");
+        svg.appendChild(frame); svg.appendChild(w1); svg.appendChild(w2);
+        return svg;
+      }
+
+      var cells = [];
+      for (var i = 0; i < 60; i++) {
+        var cell = document.createElement("div");
+        cell.className = "s1-veh-cell";
+        var col = i % 3 === 0 ? "#E04848" : i % 2 === 0 ? "#C83232" : "#F07A68";
+        cell.appendChild(i % 3 !== 2 ? makeCar(col) : makeMoto(col));
+        grid.appendChild(cell);
+        cells.push(cell);
+      }
+
+      var tl = gsap.timeline({ paused: true });
+      gsap.set(["#s1-beat-b", "#s1-scrim-b"], { opacity: 0 });
+      gsap.set("#s1-fade-in", { opacity: 0.9 });
+
+      // Smooth fade from Scene 0 + slow subtle camera push on drone shot
+      tl.to("#s1-fade-in", { opacity: 0, duration: 0.55, ease: "power2.out" }, 0);
+      tl.fromTo("#s1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.25);
+      tl.fromTo("#s1-beat-a", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power4.out" }, 0.2);
+
+      // Population counter panel synced to "kurang lebih 10,68 juta jiwa" (p1-1 ~2.5 -> 6.1s)
+      tl.fromTo("#s1-counter-panel", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 2.1);
+      var numEl = document.getElementById("s1-counter-num");
+      var steps = 84;
+      var easeC = gsap.parseEase("sine.inOut");
+      for (var f = 0; f <= steps; f++) {
+        var val = (10.68 * easeC(f / steps)).toFixed(2).replace(".", ",");
+        tl.set(numEl, { textContent: val }, 2.5 + (3.0 * f) / steps);
+      }
+      tl.fromTo(numEl, { scale: 1 }, { scale: 1.05, duration: 0.16, ease: "power2.out" }, 5.52);
+      tl.to(numEl, { scale: 1, duration: 0.2, ease: "power2.out" }, 5.68);
+
+      // Transition to Beat B on pause (p1-1 6.40 -> 6.84s)
+      tl.to(["#s1-beat-a", "#s1-counter-panel", "#s1-scrim-a"], { opacity: 0, y: -22, duration: 0.35, ease: "power3.in" }, 6.25);
+      tl.to("#s1-scrim-b", { opacity: 1, duration: 0.35, ease: "power2.out" }, 6.45);
+      tl.fromTo("#s1-beat-b", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 6.6);
+      tl.fromTo(
+        cells,
+        { opacity: 0.12, scale: 0.72 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.2,
+          stagger: { amount: 2.2, from: "start" },
+          ease: "power3.out"
+        },
+        6.95
+      );
+
+      // Clean exit at end into Scene 2 warm paper
+      tl.to("#s1-stage", { opacity: 0, x: -34, duration: 0.22, ease: "power3.in" }, 10.7);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-1-jakarta"] = tl;
+    })();
+  </script>
+</template>

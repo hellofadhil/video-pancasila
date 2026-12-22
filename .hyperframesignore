@@ -1,0 +1,2 @@
+# Exclude installed agent skill docs/examples from project linting and bundling
+agent/

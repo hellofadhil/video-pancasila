@@ -1,0 +1,80 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a0c10;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #f4f1ec;
+    }
+    .s0b-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 180px;
+      background: #0a0c10;
+    }
+    .s0b-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d99b26;
+      margin-bottom: 18px;
+    }
+    .s0b-rule {
+      width: 72px;
+      height: 3px;
+      background: #c83232;
+      margin-bottom: 26px;
+      transform-origin: center center;
+    }
+    .s0b-text {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: #f4f1ec;
+    }
+    .s0b-accent {
+      color: #f6c453;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-0b-jeda" data-duration="1.8" data-fps="30" data-width="1920" data-height="1080">
+    <div id="s0b-stage" class="s0b-stage">
+      <div id="s0b-kicker" class="s0b-kicker">KELOMPOK 6 &bull; TUGAS BESAR PANCASILA</div>
+      <div id="s0b-rule" class="s0b-rule"></div>
+      <h2 id="s0b-text" class="s0b-text">
+        Mobilitas Jakarta &amp;<br />
+        <span class="s0b-accent">Realita Transportasi Publik</span>
+      </h2>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      // Calm silent 1.8s black title card between intro and Scene 1
+      tl.fromTo("#s0b-kicker", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.15);
+      tl.fromTo("#s0b-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.2);
+      tl.fromTo("#s0b-text", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.28);
+
+      // Gentle hold then fade cleanly into Scene 1
+      tl.to("#s0b-stage", { opacity: 0, duration: 0.32, ease: "power2.inOut" }, 1.45);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-0b-jeda"] = tl;
+    })();
+  </script>
+</template>

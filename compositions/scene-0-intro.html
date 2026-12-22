@@ -1,0 +1,263 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141923;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #f4f1ec;
+    }
+    .s0-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s0-top-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 310px;
+      background: linear-gradient(to bottom, rgba(20, 25, 35, 0.72) 0%, rgba(20, 25, 35, 0.28) 60%, rgba(20, 25, 35, 0) 100%);
+      pointer-events: none;
+    }
+    .s0-bottom-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 290px;
+      background: linear-gradient(to top, rgba(20, 25, 35, 0.72) 0%, rgba(20, 25, 35, 0.22) 65%, rgba(20, 25, 35, 0) 100%);
+      pointer-events: none;
+    }
+    .s0-header {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 4;
+    }
+    .s0-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      height: 56px;
+      background: rgba(20, 25, 35, 0.84);
+      border: 1px solid rgba(217, 155, 38, 0.55);
+      border-left: 6px solid #c83232;
+      padding: 0 24px;
+      border-radius: 6px;
+    }
+    .s0-brand-text {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f4f1ec;
+    }
+    .s0-brand-accent {
+      color: #d99b26;
+    }
+    .s0-right-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s0-course-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 56px;
+      background: rgba(20, 25, 35, 0.8);
+      border: 1px solid rgba(244, 241, 236, 0.2);
+      padding: 0 24px;
+      border-radius: 6px;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #f4f1ec;
+    }
+    .s0-logo-badge {
+      width: 110px;
+      height: 100px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .s0-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .s0-title-block {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 184px;
+      z-index: 4;
+    }
+    .s0-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #f4f1ec;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+    .s0-subtitle {
+      margin-top: 8px;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      font-size: 26px;
+      font-weight: 600;
+      color: #e8e2d7;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+    }
+    /* Three crisp lower-third name tags aligned below each speaker in perkenalan-kelompok.mp4 */
+    .s0-names-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .s0-name-card {
+      position: absolute;
+      bottom: 86px;
+      background: rgba(20, 25, 35, 0.9);
+      border: 1px solid rgba(244, 241, 236, 0.22);
+      border-left: 6px solid #d99b26;
+      border-radius: 6px;
+      padding: 14px 22px;
+      min-width: 310px;
+    }
+    .s0-name-card.s0-telkom {
+      border-left-color: #c83232;
+    }
+    .s0-name-card.s0-emerald {
+      border-left-color: #1f7a63;
+    }
+    #s0-card-fadhil { left: 410px; }
+    #s0-card-mutia { left: 825px; }
+    #s0-card-salwaa { left: 1245px; }
+    .s0-name-title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #f4f1ec;
+    }
+    .s0-name-role {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #d99b26;
+      margin-top: 3px;
+    }
+    .s0-fade-out {
+      position: absolute;
+      inset: 0;
+      background: #141923;
+      z-index: 10;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-0-intro" data-duration="22.8" data-fps="30" data-width="1920" data-height="1080">
+    <!-- Trimmed at 22.25s right after "pemaparannya!" to drop trailing chatter -->
+    <video
+      id="s0-intro-video"
+      class="clip s0-video"
+      src="assets/footage/perkenalan-kelompok.mp4"
+      data-start="0"
+      data-duration="22.35"
+      data-media-start="0"
+      data-has-audio="true"
+      data-volume="1.05"
+      data-fade-out="0.45"
+      data-track-index="0"
+      playsinline
+      style="z-index: 1"
+    ></video>
+
+    <div class="s0-top-scrim" data-layout-ignore="true" style="z-index: 2"></div>
+    <div class="s0-bottom-scrim" data-layout-ignore="true" style="z-index: 2"></div>
+
+    <div id="s0-header" class="s0-header">
+      <div class="s0-brand-pill">
+        <span class="s0-brand-text">KELOMPOK 6 <span class="s0-brand-accent">·</span> TELKOM UNIVERSITY JAKARTA</span>
+      </div>
+      <div class="s0-right-group">
+        <div class="s0-course-tag">TUGAS BESAR PANCASILA</div>
+        <div class="s0-logo-badge">
+          <img class="s0-logo-img" src="assets/images/logo.png" alt="Logo Telkom University" />
+        </div>
+      </div>
+    </div>
+
+    <div id="s0-title-block" class="s0-title-block">
+      <h1 class="s0-title">Mobilitas Jakarta &amp; Realita Transportasi Publik</h1>
+      <div class="s0-subtitle">Studi Kasus Mahasiswa Telkom University Jakarta</div>
+    </div>
+
+    <div class="s0-names-layer" data-layout-allow-overlap="true">
+      <div id="s0-card-fadhil" class="s0-name-card s0-telkom">
+        <div class="s0-name-title">Fadhil Rabbani</div>
+        <div class="s0-name-role">110032600006</div>
+      </div>
+      <div id="s0-card-mutia" class="s0-name-card">
+        <div class="s0-name-title">Mutia Adila Alhusna</div>
+        <div class="s0-name-role">110032630003</div>
+      </div>
+      <div id="s0-card-salwaa" class="s0-name-card s0-emerald">
+        <div class="s0-name-title">Salwaa Shafiyyah</div>
+        <div class="s0-name-role">110032600005</div>
+      </div>
+    </div>
+
+    <div id="s0-fade" class="s0-fade-out" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      gsap.set(["#s0-card-fadhil", "#s0-card-mutia", "#s0-card-salwaa"], { opacity: 0, y: 20 });
+      gsap.set("#s0-fade", { opacity: 0 });
+
+      // Smooth opener title over clean top wall
+      tl.fromTo("#s0-header", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.35);
+      tl.fromTo("#s0-title-block", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.75);
+
+      // Gentle pull-back of subtitle as they move into member introductions
+      tl.to("#s0-title-block", { opacity: 0.92, duration: 0.4, ease: "power2.out" }, 13.0);
+
+      // Synced lower-third name tags matching spoken order: Fadhil -> Mutia -> Salwaa
+      tl.fromTo("#s0-card-fadhil", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 14.55);
+      tl.fromTo("#s0-card-mutia", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 15.75);
+      tl.fromTo("#s0-card-salwaa", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 16.9);
+
+      // Clean exit right before Scene 1 starts
+      tl.to(["#s0-card-fadhil", "#s0-card-mutia", "#s0-card-salwaa"], { opacity: 0, y: 12, duration: 0.35, ease: "power3.in" }, 21.5);
+      tl.fromTo("#s0-fade", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.inOut" }, 22.15);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-0-intro"] = tl;
+    })();
+  </script>
+</template>

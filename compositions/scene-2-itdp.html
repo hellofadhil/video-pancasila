@@ -1,0 +1,421 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f5f1ea;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #171c24;
+    }
+    .s2-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(23, 28, 36, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 28, 36, 0.04) 1px, transparent 1px);
+      background-size: 120px 120px;
+      pointer-events: none;
+    }
+    .s2-stage { position: absolute; inset: 0; z-index: 3; }
+    .s2-header {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 66px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #d7d0c3;
+      padding-bottom: 16px;
+    }
+    .s2-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #1f7a63;
+      margin-bottom: 6px;
+    }
+    .s2-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 50px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #171c24;
+    }
+    .s2-src-pill {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      color: #c83232;
+      background: rgba(200, 50, 50, 0.08);
+      border: 1px solid rgba(200, 50, 50, 0.35);
+      padding: 8px 18px;
+      border-radius: 6px;
+    }
+    /* Part A: Hero Fast-Cut Real Jakarta B-roll Window + 5 Transit Mode Badges */
+    .s2-reel-frame {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 214px;
+      height: 368px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141923;
+      border: 2px solid #171c24;
+    }
+    .s2-reel-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1640px;
+      height: 368px;
+      object-fit: cover;
+    }
+    .s2-reel-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 25, 35, 0.72) 0%, rgba(20, 25, 35, 0.14) 55%, rgba(20, 25, 35, 0.22) 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .s2-reel-label {
+      position: absolute;
+      left: 28px;
+      bottom: 22px;
+      z-index: 4;
+      background: rgba(20, 25, 35, 0.85);
+      border-left: 5px solid #d99b26;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      color: #f4f1ec;
+      letter-spacing: 0.05em;
+    }
+    .s2-badges-row {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 616px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    .s2-badge {
+      background: #ffffff;
+      border: 2px solid #d7d0c3;
+      border-top: 7px solid #1f7a63;
+      border-radius: 12px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 186px;
+    }
+    .s2-badge-num {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 600;
+      color: #1f7a63;
+    }
+    .s2-badge-name {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #171c24;
+    }
+    .s2-badge-type {
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: #545c68;
+    }
+    /* Part B: Compact Mode Strip + Horizontal Bar Chart (10% vs 55%, GAP 45%) */
+    .s2-mode-strip {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 204px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #d7d0c3;
+      padding: 0 4px;
+    }
+    .s2-strip-item {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f7a63;
+    }
+    .s2-chart-card {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 284px;
+      height: 560px;
+      background: #ffffff;
+      border: 2px solid #d7d0c3;
+      border-top: 8px solid #171c24;
+      border-radius: 14px;
+      padding: 36px 48px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .s2-chart-title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 38px;
+      font-weight: 800;
+      color: #171c24;
+    }
+    .s2-chart-source {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      color: #545c68;
+    }
+    .s2-chart-svg-wrap { width: 100%; height: 396px; }
+  </style>
+
+  <div id="root" data-composition-id="scene-2-itdp" data-duration="25.05" data-fps="30" data-width="1920" data-height="1080">
+    <div class="s2-grid-lines" data-layout-ignore="true"></div>
+
+    <div id="s2-stage" class="s2-stage">
+      <div id="s2-header" class="s2-header">
+        <div>
+          <div class="s2-kicker">INFRASTRUKTUR VS PANGSA PENGGUNA</div>
+          <h2 id="s2-title" class="s2-title">5 Moda Terintegrasi Jakarta</h2>
+        </div>
+        <div class="s2-src-pill">ITDP INDONESIA (2024)</div>
+      </div>
+
+      <!-- Fast-cut real Jakarta transit footage reel inside untimed frame -->
+      <div id="s2-reel-frame" class="s2-reel-frame">
+        <video
+          id="s2-vid-tj"
+          class="clip s2-reel-video"
+          src="assets/footage/macet-jakarta-2.mp4"
+          data-start="0"
+          data-duration="4.9"
+          data-media-start="0.5"
+          data-track-index="0"
+          muted
+          playsinline
+          style="z-index: 1"
+        ></video>
+        <video
+          id="s2-vid-krl"
+          class="clip s2-reel-video"
+          src="assets/footage/video-krl-jakarta.mp4"
+          data-start="4.85"
+          data-duration="2.65"
+          data-media-start="0.5"
+          data-track-index="0"
+          muted
+          playsinline
+          style="z-index: 1"
+        ></video>
+        <video
+          id="s2-vid-mrt"
+          class="clip s2-reel-video"
+          src="assets/footage/mrt-halte.mp4"
+          data-start="7.45"
+          data-duration="1.5"
+          data-media-start="2.0"
+          data-track-index="0"
+          muted
+          playsinline
+          style="z-index: 1"
+        ></video>
+        <video
+          id="s2-vid-lrt"
+          class="clip s2-reel-video"
+          src="assets/footage/mrt-halte-2.mp4"
+          data-start="8.9"
+          data-duration="2.2"
+          data-media-start="4.0"
+          data-track-index="0"
+          muted
+          playsinline
+          style="z-index: 1"
+        ></video>
+        <div class="s2-reel-scrim" data-layout-ignore="true"></div>
+        <div id="s2-reel-label" class="s2-reel-label">KORIDOR TRANSJAKARTA · LRT JAKARTA</div>
+      </div>
+
+      <div id="s2-badges-row" class="s2-badges-row">
+        <div id="s2-b0" class="s2-badge">
+          <div class="s2-badge-num">01 · BRT</div>
+          <div class="s2-badge-name">TransJakarta</div>
+          <div class="s2-badge-type">Koridor Bus Cepat</div>
+        </div>
+        <div id="s2-b1" class="s2-badge">
+          <div class="s2-badge-num">02 · REL</div>
+          <div class="s2-badge-name">KRL Commuter Line</div>
+          <div class="s2-badge-type">Komuter Jabodetabek</div>
+        </div>
+        <div id="s2-b2" class="s2-badge">
+          <div class="s2-badge-num">03 · MIKRO</div>
+          <div class="s2-badge-name">JakLingko</div>
+          <div class="s2-badge-type">Angkutan Terintegrasi</div>
+        </div>
+        <div id="s2-b3" class="s2-badge">
+          <div class="s2-badge-num">04 · METRO</div>
+          <div class="s2-badge-name">MRT Jakarta</div>
+          <div class="s2-badge-type">Moda Raya Terpadu</div>
+        </div>
+        <div id="s2-b4" class="s2-badge">
+          <div class="s2-badge-num">05 · LRT</div>
+          <div class="s2-badge-name">LRT</div>
+          <div class="s2-badge-type">Light Rail Transit</div>
+        </div>
+      </div>
+
+      <!-- Part B: Compact mode strip + horizontal bar chart -->
+      <div id="s2-mode-strip" class="s2-mode-strip">
+        <span class="s2-strip-item">TransJakarta</span>
+        <span class="s2-strip-item">KRL Commuter Line</span>
+        <span class="s2-strip-item">JakLingko</span>
+        <span class="s2-strip-item">MRT</span>
+        <span class="s2-strip-item">LRT</span>
+      </div>
+
+      <div id="s2-chart-card" class="s2-chart-card">
+        <div class="s2-chart-head">
+          <div class="s2-chart-title">Pangsa Pengguna Transportasi Publik Jakarta</div>
+          <div id="s2-source" class="s2-chart-source">Sumber: ITDP Indonesia (2024)</div>
+        </div>
+        <div class="s2-chart-svg-wrap">
+          <svg viewBox="0 0 1544 396" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <pattern id="s2-gap-hatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="12" stroke="#C83232" stroke-width="2.4" stroke-opacity="0.32" />
+              </pattern>
+            </defs>
+            <line x1="330" y1="62" x2="330" y2="332" stroke="#171C24" stroke-width="2.5" />
+            <line x1="690" y1="62" x2="690" y2="332" stroke="#E2DCD0" stroke-width="2" />
+            <line x1="1050" y1="62" x2="1050" y2="332" stroke="#E2DCD0" stroke-width="2" />
+            <line x1="1410" y1="62" x2="1410" y2="332" stroke="#E2DCD0" stroke-width="2" />
+            <text x="330" y="372" font-family="IBM Plex Mono, monospace" font-size="26" font-weight="500" fill="#545C68" text-anchor="middle">0%</text>
+            <text x="690" y="372" font-family="IBM Plex Mono, monospace" font-size="26" font-weight="500" fill="#545C68" text-anchor="middle">20%</text>
+            <text x="1050" y="372" font-family="IBM Plex Mono, monospace" font-size="26" font-weight="500" fill="#545C68" text-anchor="middle">40%</text>
+            <text x="1410" y="372" font-family="IBM Plex Mono, monospace" font-size="26" font-weight="500" fill="#545C68" text-anchor="middle">60%</text>
+
+            <!-- 1% = 18px => 10% = 180px (x=510), 55% = 990px (x=1320) -->
+            <rect id="s2-gap-zone" x="510" y="80" width="810" height="240" fill="url(#s2-gap-hatch)" />
+            <line id="s2-ref-10" x1="510" y1="42" x2="510" y2="332" stroke="#C83232" stroke-width="2.5" stroke-dasharray="6 6" />
+            <line id="s2-ref-55" x1="1320" y1="42" x2="1320" y2="332" stroke="#1F7A63" stroke-width="2.5" stroke-dasharray="6 6" />
+
+            <text x="0" y="148" font-family="Open Sans, sans-serif" font-size="30" font-weight="700" fill="#171C24">Pangsa Saat Ini</text>
+            <rect x="330" y="104" width="1080" height="66" rx="6" fill="#EFEBE2" />
+            <rect id="s2-bar-10" x="330" y="104" width="0" height="66" rx="6" fill="#C83232" />
+            <text id="s2-val-10" x="530" y="150" font-family="Outfit, sans-serif" font-size="42" font-weight="800" fill="#C83232">10%</text>
+
+            <text x="0" y="268" font-family="Open Sans, sans-serif" font-size="30" font-weight="700" fill="#171C24">Target Ideal</text>
+            <rect x="330" y="224" width="1080" height="66" rx="6" fill="#EFEBE2" />
+            <rect id="s2-bar-55" x="330" y="224" width="0" height="66" rx="6" fill="#1F7A63" />
+            <text id="s2-val-55" x="1340" y="270" font-family="Outfit, sans-serif" font-size="42" font-weight="800" fill="#1F7A63">55%</text>
+
+            <g id="s2-gap-callout">
+              <line x1="510" y1="42" x2="1320" y2="42" stroke="#C83232" stroke-width="3" stroke-dasharray="8 6" />
+              <rect x="822" y="14" width="186" height="54" rx="6" fill="#C83232" />
+              <text x="915" y="50" font-family="Outfit, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="middle">GAP 45%</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var reelLabel = document.getElementById("s2-reel-label");
+
+      gsap.set(["#s2-mode-strip", "#s2-chart-card", "#s2-gap-zone", "#s2-gap-callout", "#s2-ref-10", "#s2-ref-55"], { opacity: 0 });
+      gsap.set(["#s2-mode-strip", "#s2-chart-card"], { visibility: "hidden" });
+
+      tl.fromTo("#s2-header", { opacity: 0.2, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0);
+      tl.fromTo("#s2-reel-frame", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.12);
+
+      // Update label matching the real footage cuts inside s2-reel-frame
+      tl.set(reelLabel, { textContent: "KAI COMMUTER · KRL JAKARTA" }, 4.88);
+      tl.set(reelLabel, { textContent: "MRT JAKARTA · BLOK M BCA" }, 7.48);
+      tl.set(reelLabel, { textContent: "MRT JAKARTA · ISTORA MANDIRI" }, 8.92);
+
+      // Start all 5 mode cards softly visible right from frame 0 so the bottom half is never empty
+      gsap.set(["#s2-b0", "#s2-b1", "#s2-b2", "#s2-b3", "#s2-b4"], {
+        opacity: 0.42,
+        y: 12,
+        borderTopColor: "#cfc7b8"
+      });
+      tl.fromTo(
+        ["#s2-b0", "#s2-b1", "#s2-b2", "#s2-b3", "#s2-b4"],
+        { opacity: 0, y: 18 },
+        { opacity: 0.42, y: 0, duration: 0.45, stagger: 0.07, ease: "power3.out" },
+        0.18
+      );
+
+      // Highlight each card brightly synced to spoken cues in p1-1.m4a (local = p1-1 - 10.95)
+      [4.2, 5.5, 7.1, 8.1, 8.9].forEach(function (t, idx) {
+        tl.to(
+          "#s2-b" + idx,
+          {
+            opacity: 1,
+            y: -6,
+            borderTopColor: "#1f7a63",
+            borderColor: "#1f7a63",
+            boxShadow: "0 10px 24px rgba(31, 122, 99, 0.16)",
+            duration: 0.34,
+            ease: "power4.out"
+          },
+          t
+        );
+      });
+
+      // Hold all 5 highlighted cards cleanly, then swap to ITDP chart right before "baru sekitar 10%"
+      tl.to(["#s2-reel-frame", "#s2-badges-row"], { opacity: 0, y: -18, duration: 0.34, ease: "power3.in" }, 10.75);
+      tl.set(["#s2-reel-frame", "#s2-badges-row"], { visibility: "hidden" }, 11.12);
+
+      tl.set(["#s2-mode-strip", "#s2-chart-card"], { visibility: "visible" }, 11.15);
+      tl.fromTo("#s2-mode-strip", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 11.15);
+      tl.fromTo("#s2-chart-card", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.44, ease: "power4.out" }, 11.22);
+
+      // 10% bar ("baru sekitar sepuluh persen" ~12.6s -> 14.8s)
+      tl.fromTo("#s2-bar-10", { attr: { width: 0 } }, { attr: { width: 180 }, duration: 1.0, ease: "power3.out" }, 12.6);
+      tl.fromTo("#s2-val-10", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 13.45);
+      tl.fromTo("#s2-source", { opacity: 0.3 }, { opacity: 1, duration: 0.35 }, 16.0);
+
+      // 55% target bar ("target ideal sebesar lima puluh lima persen" ~21.1 -> 24.3s)
+      tl.fromTo("#s2-ref-55", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 20.8);
+      tl.fromTo("#s2-bar-55", { attr: { width: 0 } }, { attr: { width: 990 }, duration: 1.35, ease: "power3.out" }, 21.1);
+      tl.fromTo("#s2-val-55", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 22.25);
+
+      // GAP 45% reveal
+      tl.fromTo("#s2-ref-10", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 22.6);
+      tl.fromTo("#s2-gap-zone", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 22.7);
+      tl.fromTo("#s2-gap-callout", { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out" }, 22.85);
+
+      tl.to("#s2-stage", { opacity: 0, x: -32, duration: 0.22, ease: "power3.in" }, 24.8);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-2-itdp"] = tl;
+    })();
+  </script>
+</template>

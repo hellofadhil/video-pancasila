@@ -1,0 +1,365 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f5f1ea;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #171c24;
+    }
+    /* Thin editorial right watermark video strip of Jakarta KRL commuters */
+    .s7-bg-strip {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 520px;
+      height: 1080px;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .s7-bg-video {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 960px;
+      height: 1080px;
+      object-fit: cover;
+      opacity: 0.26;
+    }
+    .s7-strip-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #f5f1ea 0%, rgba(245, 241, 234, 0.72) 55%, rgba(245, 241, 234, 0.56) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    /* Brief Babak 2 Title Bumper */
+    .s7-bumper {
+      position: absolute;
+      inset: 0;
+      background: #141923;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .s7-bump-line {
+      width: 120px;
+      height: 4px;
+      background: #d99b26;
+      margin-bottom: 20px;
+    }
+    .s7-bump-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #d99b26;
+      margin-bottom: 10px;
+    }
+    .s7-bump-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 62px;
+      font-weight: 700;
+      color: #f4f1ec;
+    }
+    .s7-stage { position: absolute; inset: 0; z-index: 4; }
+    .s7-header {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #d7d0c3;
+      padding-bottom: 16px;
+    }
+    .s7-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #b47d14;
+      margin-bottom: 6px;
+    }
+    .s7-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #171c24;
+    }
+    .s7-chapter-tag {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      color: #1f7a63;
+      background: rgba(31, 122, 99, 0.1);
+      border: 1px solid rgba(31, 122, 99, 0.4);
+      padding: 8px 18px;
+      border-radius: 6px;
+    }
+    .s7-arena {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 230px;
+      height: 626px;
+      display: grid;
+      grid-template-columns: 1fr 124px 1fr;
+      align-items: stretch;
+    }
+    .s7-pillar {
+      background: #ffffff;
+      border: 2px solid #d7d0c3;
+      border-top: 10px solid #1f7a63;
+      border-radius: 14px;
+      padding: 34px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s7-pillar.s7-sila5 { border-top-color: #c83232; }
+    .s7-pillar-top {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+    .s7-emblem-box {
+      width: 126px;
+      height: 126px;
+      border-radius: 14px;
+      background: #edf7f3;
+      border: 2px solid #b5ded2;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s7-sila5 .s7-emblem-box {
+      background: #fdf0ee;
+      border-color: #ecc0b9;
+    }
+    .s7-emblem-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .s7-sila-num {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #1f7a63;
+      margin-bottom: 6px;
+    }
+    .s7-sila5 .s7-sila-num { color: #c83232; }
+    .s7-sila-name {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #171c24;
+    }
+    .s7-sila-desc {
+      font-size: 26px;
+      line-height: 1.44;
+      color: #464f5c;
+    }
+    .s7-meter-panel {
+      background: #f8f6f1;
+      border: 2px solid #e4ded2;
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .s7-meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .s7-meter-lbl {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 600;
+      color: #545c68;
+    }
+    .s7-meter-val {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 24px;
+      font-weight: 800;
+      color: #1f7a63;
+    }
+    .s7-sila5 .s7-meter-val { color: #c83232; }
+    .s7-bar-track {
+      width: 100%;
+      height: 18px;
+      background: #e4ded2;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .s7-bar-fill { width: 100%; height: 100%; background: #1f7a63; transform-origin: left center; }
+    .s7-sila5 .s7-bar-fill { background: #c83232; }
+    .s7-center-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .s7-tension-badge {
+      background: #d99b26;
+      color: #141923;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-7-pancasila" data-duration="19.45" data-fps="30" data-width="1920" data-height="1080">
+    <!-- Subtle authentic KRL commuter strip on right -->
+    <div class="s7-bg-strip" data-layout-ignore="true">
+      <video
+        id="s7-vid-krl"
+        class="clip s7-bg-video"
+        src="assets/footage/orang-yang-berjalan-distasiun-krl-jakarta.mp4"
+        data-start="0"
+        data-duration="19.45"
+        data-media-start="0"
+        data-playback-rate="0.77"
+        data-track-index="0"
+        muted
+        playsinline
+      ></video>
+      <div class="s7-strip-fade"></div>
+    </div>
+
+    <!-- Brief Babak 2 Title Bumper (0.0 -> 0.85s) -->
+    <div id="s7-bumper" class="s7-bumper" data-layout-ignore="true">
+      <div class="s7-bump-line"></div>
+      <div class="s7-bump-kicker">BABAK 2</div>
+      <div class="s7-bump-title">Perspektif &amp; Langkah Strategis</div>
+    </div>
+
+    <div id="s7-stage" class="s7-stage">
+      <div id="s7-header" class="s7-header">
+        <div>
+          <div class="s7-kicker">PERSPEKTIF PANCASILA</div>
+          <h2 class="s7-title">Dari Kesadaran Menuju Keadilan Mobilitas</h2>
+        </div>
+        <div class="s7-chapter-tag">SILA 2 → SILA 5</div>
+      </div>
+
+      <div class="s7-arena">
+        <!-- Left Pillar: Sila ke-2 -->
+        <div id="s7-card-2" class="s7-pillar">
+          <div>
+            <div class="s7-pillar-top">
+              <div class="s7-emblem-box" data-layout-ignore="true">
+                <img id="s7-logo-2" class="s7-emblem-img" src="assets/images/sila-ke2.png" alt="Lambang Sila ke-2 Rantai Emas" />
+              </div>
+              <div>
+                <div class="s7-sila-num">SILA KE-2 · RANTAI</div>
+                <h3 class="s7-sila-name">Menjaga Ruang Hidup Bersama</h3>
+              </div>
+            </div>
+            <p id="s7-desc-2" class="s7-sila-desc">
+              Kesadaran mahasiswa atas dampak polusi dan kebersamaan ruang kota sebenarnya telah tumbuh nyata.
+            </p>
+          </div>
+          <div id="s7-status-2" class="s7-meter-panel">
+            <div class="s7-meter-head">
+              <span class="s7-meter-lbl">MODAL KESADARAN</span>
+              <span id="s7-val-2" class="s7-meter-val">SUDAH TUMBUH</span>
+            </div>
+            <div class="s7-bar-track" data-layout-ignore="true">
+              <div id="s7-bar-2" class="s7-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Gold Bridge Arrow -->
+        <div class="s7-center-col" data-layout-ignore="true">
+          <svg width="88" height="64" viewBox="0 0 88 64">
+            <line id="s7-arrow-line" x1="8" y1="32" x2="72" y2="32" stroke="#D99B26" stroke-width="6" stroke-linecap="round" />
+            <polyline id="s7-arrow-head" points="56,16 74,32 56,48" fill="none" stroke="#D99B26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div id="s7-gap-badge" class="s7-tension-badge">AKSI</div>
+        </div>
+
+        <!-- Right Pillar: Sila ke-5 -->
+        <div id="s7-card-5" class="s7-pillar s7-sila5">
+          <div>
+            <div class="s7-pillar-top">
+              <div class="s7-emblem-box" data-layout-ignore="true">
+                <img id="s7-logo-5" class="s7-emblem-img" src="assets/images/sila-ke5.png" alt="Lambang Sila ke-5 Padi dan Kapas" />
+              </div>
+              <div>
+                <div class="s7-sila-num">SILA KE-5 · PADI &amp; KAPAS</div>
+                <h3 class="s7-sila-name">Keadilan Akses Mobilitas</h3>
+              </div>
+            </div>
+            <p id="s7-desc-5" class="s7-sila-desc">
+              Tantangan nyata saat ini: menghadirkan fasilitas publik yang aman dan inklusif bagi semua.
+            </p>
+          </div>
+          <div id="s7-status-5" class="s7-meter-panel">
+            <div class="s7-meter-head">
+              <span class="s7-meter-lbl">TANTANGAN AKSES</span>
+              <span class="s7-meter-val">TANTANGAN NYATA</span>
+            </div>
+            <div class="s7-bar-track" data-layout-ignore="true">
+              <div id="s7-bar-5" class="s7-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var val2 = document.getElementById("s7-val-2");
+
+      // Cinematic Babak 2 wipe (0.0 -> 0.85s)
+      tl.fromTo("#s7-bumper", { opacity: 1 }, { opacity: 0, duration: 0.42, ease: "power2.inOut" }, 0.65);
+      tl.set("#s7-bumper", { visibility: "hidden" }, 1.1);
+
+      tl.fromTo("#s7-header", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0.85);
+      tl.fromTo("#s7-card-2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.44, ease: "power4.out" }, 1.0);
+      tl.fromTo("#s7-logo-2", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power4.out" }, 2.4);
+      tl.fromTo("#s7-bar-2", { scaleX: 0 }, { scaleX: 0.71, duration: 1.6, ease: "power3.out" }, 5.4);
+
+      var steps = 36;
+      var easeS = gsap.parseEase("sine.inOut");
+      for (var i = 0; i <= steps; i++) {
+        tl.set(val2, { textContent: Math.round(71 * easeS(i / steps)) + "% · TUMBUH" }, 5.4 + (1.6 * i) / steps);
+      }
+
+      // Transition to Sila ke-5 ("Namun, tantangannya justru ada pada perwujudan sila kelima" ~9.63s in p2-1)
+      tl.fromTo("#s7-arrow-line", { scaleX: 0, transformOrigin: "8px 32px" }, { scaleX: 1, duration: 0.34, ease: "power3.out" }, 9.35);
+      tl.fromTo("#s7-arrow-head", { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.24, ease: "power3.out" }, 9.6);
+      tl.fromTo("#s7-gap-badge", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 9.8);
+      tl.fromTo("#s7-card-5", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.44, ease: "power4.out" }, 9.9);
+      tl.fromTo("#s7-logo-5", { opacity: 0, scale: 0.78 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power4.out" }, 10.3);
+      tl.fromTo("#s7-bar-5", { scaleX: 0 }, { scaleX: 0.34, duration: 1.3, ease: "power3.out" }, 12.8);
+
+      tl.to("#s7-stage", { opacity: 0, x: -32, duration: 0.22, ease: "power3.in" }, 19.2);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-7-pancasila"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,34 @@
+# HyperFrames & Node generated artifacts
+node_modules/
+renders/
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+.transcode-cache/
+.media/
+*.log
+
+# Legacy / raw audio sources (not needed to render; processed enhanced-v2 clips are tracked)
+/audio/
+assets/audio/narasi.wav
+assets/audio/naskah-lengkap.wav
+assets/audio/page-1/
+assets/audio/page-2/
+assets/audio/page-3/
+assets/audio/processed/p2-tts.m4a
+
+# Original oversized interviews (>100 MB exceeds GitHub git limit)
+# Jalankan scripts/prepare-github-assets.ps1 sebelum push ke GitHub
+assets/wawancara-raw/
+assets/wawancara/transum-2.mp4
+assets/wawancara/pribadi-1.mp4
+
+# Local AI agent tooling (not required to render on GitHub Actions)
+.agents/
+.claude/
+agent/
+skills-lock.json
+
+# OS junk
+.DS_Store
+Thumbs.db

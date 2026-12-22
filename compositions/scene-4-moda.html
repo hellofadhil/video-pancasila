@@ -1,0 +1,245 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141923;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #f4f1ec;
+    }
+    .s4-stage {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 55% 45%;
+    }
+    /* Left 55%: Full-bleed Jakarta Transit Footage */
+    .s4-left {
+      position: relative;
+      height: 1080px;
+      overflow: hidden;
+      background: #0e1219;
+    }
+    .s4-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1056px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s4-left-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 25, 35, 0.72) 0%, rgba(20, 25, 35, 0.14) 45%, rgba(20, 25, 35, 0.36) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .s4-mode-pill {
+      position: absolute;
+      left: 64px;
+      top: 72px;
+      z-index: 4;
+      background: rgba(20, 25, 35, 0.88);
+      border: 1px solid rgba(244, 241, 236, 0.25);
+      border-left: 6px solid #1f7a63;
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #f4f1ec;
+    }
+    .s4-left-caption {
+      position: absolute;
+      left: 64px;
+      bottom: 180px;
+      z-index: 4;
+    }
+    .s4-left-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #f4f1ec;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+    }
+    .s4-left-sub {
+      margin-top: 6px;
+      font-size: 24px;
+      font-weight: 500;
+      color: #e6e0d5;
+    }
+    /* Right 45%: Clean Slate Cards for 2 Main Reasons */
+    .s4-right {
+      background: #141923;
+      border-left: 2px solid rgba(217, 155, 38, 0.35);
+      padding: 96px 86px 188px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s4-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #d99b26;
+      margin-bottom: 10px;
+    }
+    .s4-heading {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #f4f1ec;
+    }
+    .s4-reasons {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .s4-reason-card {
+      background: #1d2432;
+      border: 1px solid rgba(244, 241, 236, 0.14);
+      border-left: 8px solid #1f7a63;
+      border-radius: 14px;
+      padding: 34px 32px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .s4-reason-card.s4-safe { border-left-color: #d99b26; }
+    .s4-icon-box {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+      background: #141923;
+      border: 1px solid rgba(244, 241, 236, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s4-r-title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 36px;
+      font-weight: 800;
+      color: #5eead4;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .s4-safe .s4-r-title { color: #f6c453; }
+    .s4-r-sub {
+      font-size: 24px;
+      line-height: 1.38;
+      color: #d9d3c7;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-4-moda" data-duration="11.1" data-fps="30" data-width="1920" data-height="1080">
+    <div id="s4-stage" class="s4-stage">
+      <!-- Left Split: Real TransJakarta & KRL Footage -->
+      <div class="s4-left">
+        <video
+          id="s4-vid-tj"
+          class="clip s4-video"
+          src="assets/footage/pemandangan-jakarta-saat-naik-motor-2.mp4"
+          data-start="0"
+          data-duration="4.9"
+          data-media-start="0.5"
+          data-track-index="0"
+          muted
+          playsinline
+          style="z-index: 1"
+        ></video>
+        <video
+          id="s4-vid-krl"
+          class="clip s4-video"
+          src="assets/footage/kerumunan-naik-krl-jakarta.mp4"
+          data-start="4.8"
+          data-duration="6.3"
+          data-media-start="1.0"
+          data-track-index="0"
+          muted
+          playsinline
+          style="z-index: 1"
+        ></video>
+        <div class="s4-left-scrim" data-layout-ignore="true"></div>
+        <div id="s4-mode-pill" class="s4-mode-pill">MODA DOMINAN · 01</div>
+        <div class="s4-left-caption">
+          <div id="s4-left-title" class="s4-left-title">TransJakarta</div>
+          <div id="s4-left-sub" class="s4-left-sub">Jalur bus cepat terintegrasi di koridor utama</div>
+        </div>
+      </div>
+
+      <!-- Right Split: Two Key Student Reasons -->
+      <div class="s4-right">
+        <div id="s4-right-head">
+          <div class="s4-kicker">ALASAN MAHASISWA MEMILIH</div>
+          <h2 class="s4-heading">Mengapa TransJakarta &amp; KRL?</h2>
+        </div>
+
+        <div class="s4-reasons">
+          <div id="s4-r1" class="s4-reason-card">
+            <div class="s4-icon-box" data-layout-ignore="true">
+              <svg width="52" height="52" viewBox="0 0 48 48">
+                <rect x="6" y="13" width="36" height="22" rx="4" fill="none" stroke="#5eead4" stroke-width="3.2" />
+                <circle cx="24" cy="24" r="6" fill="none" stroke="#5eead4" stroke-width="3" />
+                <line x1="12" y1="19" x2="12" y2="29" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="36" y1="19" x2="36" y2="29" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="s4-r-title">Tarif Terjangkau</div>
+              <div class="s4-r-sub">Lebih hemat untuk mobilitas harian ke kampus</div>
+            </div>
+          </div>
+
+          <div id="s4-r2" class="s4-reason-card s4-safe">
+            <div class="s4-icon-box" data-layout-ignore="true">
+              <svg width="52" height="52" viewBox="0 0 48 48">
+                <path d="M24 6 L40 12 V24 C40 34 32 40 24 43 C16 40 8 34 8 24 V12 Z" fill="none" stroke="#f6c453" stroke-width="3.2" stroke-linejoin="round" />
+                <polyline points="16,24 22,30 33,18" fill="none" stroke="#f6c453" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="s4-r-title">Rasa Aman Cukup Baik</div>
+              <div class="s4-r-sub">Halte dan stasiun terjaga untuk perjalanan rutin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var pill = document.getElementById("s4-mode-pill");
+      var lTitle = document.getElementById("s4-left-title");
+      var lSub = document.getElementById("s4-left-sub");
+
+      tl.fromTo("#s4-right-head", { opacity: 0.25, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0);
+      tl.fromTo("#s4-mode-pill", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.25);
+
+      // Switch label right as footage cuts to KRL at 4.8s
+      tl.set(pill, { textContent: "MODA DOMINAN · 02" }, 4.82);
+      tl.set(lTitle, { textContent: "KRL Commuter Line" }, 4.82);
+      tl.set(lSub, { textContent: "Tulang punggung komuter jarak jauh Jabodetabek" }, 4.82);
+
+      // Reveal reasons on spoken cues in p1-3 ("tarif terjangkau" ~7.3s, "rasa aman cukup baik" ~9.0s)
+      tl.fromTo("#s4-r1", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }, 7.3);
+      tl.fromTo("#s4-r2", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }, 9.0);
+
+      tl.to("#s4-stage", { opacity: 0, x: -32, duration: 0.22, ease: "power3.in" }, 10.85);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-4-moda"] = tl;
+    })();
+  </script>
+</template>

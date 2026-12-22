@@ -1,0 +1,469 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f5f1ea;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #171c24;
+    }
+    .s12-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(23, 28, 36, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 28, 36, 0.04) 1px, transparent 1px);
+      background-size: 120px 120px;
+      pointer-events: none;
+    }
+    .s12-stage { position: absolute; inset: 0; z-index: 4; }
+    .s12-header {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #d7d0c3;
+      padding-bottom: 14px;
+    }
+    .s12-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: #1f7a63;
+      margin-bottom: 4px;
+    }
+    .s12-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #171c24;
+    }
+    /* Horizontal 1 -> 2 -> 3 -> 4 Stepper */
+    .s12-stepper {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 190px;
+      height: 76px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .s12-step {
+      background: #e9e3d8;
+      border: 2px solid #d7d0c3;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 20px;
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 23px;
+      font-weight: 700;
+      color: #545c68;
+    }
+    .s12-step.s12-active {
+      background: #141923;
+      border-color: #d99b26;
+      color: #f4f1ec;
+    }
+    .s12-step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #d7d0c3;
+      color: #171c24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .s12-active .s12-step-num { background: #d99b26; color: #141923; }
+    /* Showcase Container */
+    .s12-panel {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 294px;
+      height: 568px;
+      background: #ffffff;
+      border: 2px solid #d7d0c3;
+      border-top: 8px solid #1f7a63;
+      border-radius: 14px;
+      padding: 36px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s12-panel-h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #171c24;
+      margin-bottom: 10px;
+    }
+    .s12-panel-sub {
+      font-size: 25px;
+      color: #545c68;
+      line-height: 1.4;
+    }
+    /* Step 1: 6 Factor Chips */
+    .s12-factors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 26px;
+    }
+    .s12-chip {
+      background: #f5f1ea;
+      border: 2px solid #d7d0c3;
+      border-left: 7px solid #1f7a63;
+      border-radius: 12px;
+      padding: 26px 28px;
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 30px;
+      font-weight: 800;
+      color: #171c24;
+    }
+    .s12-chip-idx {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      color: #1f7a63;
+      margin-bottom: 6px;
+    }
+    /* Step 2: 2 BTS Interview Slots */
+    .s12-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      height: 360px;
+      margin-top: 20px;
+    }
+    .s12-slot-box {
+      background: #141923;
+      border-radius: 12px;
+      border: 2px dashed #d99b26;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #f4f1ec;
+    }
+    .s12-slot-lbl {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 700;
+      color: #d99b26;
+      margin-bottom: 8px;
+    }
+    .s12-slot-txt { font-size: 22px; color: #d9d3c7; }
+    /* Step 3: 3 Real Field Observation Cards */
+    .s12-three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      height: 366px;
+      margin-top: 20px;
+    }
+    .s12-loc-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #141923;
+      border: 2px solid #171c24;
+    }
+    .s12-loc-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .s12-loc-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 25, 35, 0.88) 0%, rgba(20, 25, 35, 0.14) 55%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .s12-loc-cap {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      z-index: 4;
+      color: #f4f1ec;
+    }
+    .s12-loc-tag {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 18px;
+      font-weight: 600;
+      color: #d99b26;
+      margin-bottom: 4px;
+    }
+    .s12-loc-name {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    /* Step 4: Split Reference + Real Documentation */
+    .s12-ref-card {
+      background: #f5f1ea;
+      border: 2px solid #d7d0c3;
+      border-left: 8px solid #c83232;
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .s12-ref-item {
+      font-size: 24px;
+      font-weight: 600;
+      color: #171c24;
+      line-height: 1.38;
+    }
+    .s12-doc-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #141923;
+      border: 2px solid #171c24;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-12-proses" data-duration="46.8" data-fps="30" data-width="1920" data-height="1080">
+    <div class="s12-grid-lines" data-layout-ignore="true"></div>
+
+    <div id="s12-stage" class="s12-stage">
+      <div class="s12-header">
+        <div>
+          <div class="s12-kicker">METODOLOGI &amp; TRANSPARANSI RISET</div>
+          <h2 class="s12-title">4 Proses Pengumpulan Data</h2>
+        </div>
+      </div>
+
+      <div class="s12-stepper">
+        <div id="s12-st1" class="s12-step s12-active"><span class="s12-step-num">1</span>Survei Daring</div>
+        <div id="s12-st2" class="s12-step"><span class="s12-step-num">2</span>Wawancara</div>
+        <div id="s12-st3" class="s12-step"><span class="s12-step-num">3</span>Observasi</div>
+        <div id="s12-st4" class="s12-step"><span class="s12-step-num">4</span>Referensi &amp; Foto</div>
+      </div>
+
+      <!-- Panel 1: Survei Daring (56 Mahasiswa + 6 Faktor) -->
+      <div id="s12-p1" class="s12-panel">
+        <div>
+          <h3 class="s12-panel-h3">1. Survei Daring kepada 56 Mahasiswa Aktif</h3>
+          <p class="s12-panel-sub">Pemetaan enam faktor utama keputusan mobilitas harian mahasiswa Telkom University Jakarta:</p>
+        </div>
+        <div class="s12-factors-grid">
+          <div id="s12-f0" class="s12-chip"><div class="s12-chip-idx">FAKTOR 01</div>Biaya</div>
+          <div id="s12-f1" class="s12-chip"><div class="s12-chip-idx">FAKTOR 02</div>Waktu</div>
+          <div id="s12-f2" class="s12-chip"><div class="s12-chip-idx">FAKTOR 03</div>Kenyamanan</div>
+          <div id="s12-f3" class="s12-chip"><div class="s12-chip-idx">FAKTOR 04</div>Aksesibilitas</div>
+          <div id="s12-f4" class="s12-chip"><div class="s12-chip-idx">FAKTOR 05</div>Keamanan</div>
+          <div id="s12-f5" class="s12-chip"><div class="s12-chip-idx">FAKTOR 06</div>Kesadaran Lingkungan</div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Wawancara Langsung -->
+      <div id="s12-p2" class="s12-panel">
+        <div>
+          <h3 class="s12-panel-h3">2. Wawancara Langsung Mahasiswa</h3>
+          <p class="s12-panel-sub">Pendalaman kualitatif alasan di balik pemilihan transportasi umum dan kendaraan pribadi.</p>
+        </div>
+        <div class="s12-two-col">
+          <div class="s12-doc-box">
+            <video
+              id="s12-vid-bts1"
+              class="clip s12-loc-video"
+              src="assets/wawancara/transum-2-s12.mp4"
+              data-start="23.4"
+              data-duration="4.2"
+              data-media-start="0.3"
+              data-track-index="0"
+              muted
+              playsinline
+            ></video>
+            <div class="s12-loc-scrim" data-layout-ignore="true"></div>
+            <div class="s12-loc-cap">
+              <div class="s12-loc-tag">WAWANCARA 01 · KAFE</div>
+              <div class="s12-loc-name">Narasumber Pengguna Transum</div>
+            </div>
+          </div>
+          <div class="s12-doc-box">
+            <video
+              id="s12-vid-bts2"
+              class="clip s12-loc-video"
+              src="assets/wawancara/pribadi-1-trimmed.mp4"
+              data-start="23.4"
+              data-duration="4.2"
+              data-media-start="13.5"
+              data-track-index="1"
+              muted
+              playsinline
+            ></video>
+            <div class="s12-loc-scrim" data-layout-ignore="true"></div>
+            <div class="s12-loc-cap">
+              <div class="s12-loc-tag">WAWANCARA 02 · AREA KAMPUS</div>
+              <div class="s12-loc-name">Narasumber Kendaraan Pribadi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Observasi Lapangan (3 Titik Lokasi) -->
+      <div id="s12-p3" class="s12-panel">
+        <div>
+          <h3 class="s12-panel-h3">3. Observasi Lapangan (3 Titik Lokasi)</h3>
+          <p class="s12-panel-sub">Pengamatan langsung fasilitas parkir, akses menuju halte, dan pergerakan komuter stasiun.</p>
+        </div>
+        <div class="s12-three-col">
+          <div class="s12-loc-card">
+            <img
+              id="s12-img-parkir"
+              src="assets/images/parkiran-kampus.jpeg"
+              alt="Area Parkir Kampus A Daan Mogot"
+              style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;z-index:1"
+            />
+            <div class="s12-loc-scrim" data-layout-ignore="true"></div>
+            <div class="s12-loc-cap">
+              <div class="s12-loc-tag">TITIK 01 · KAMPUS</div>
+              <div class="s12-loc-name">Area Parkir Kampus A Daan Mogot</div>
+            </div>
+          </div>
+          <div class="s12-loc-card">
+            <video
+              id="s12-vid-tj"
+              class="clip s12-loc-video"
+              src="assets/footage/macet-jakarta-2.mp4"
+              data-start="27.6"
+              data-duration="6.6"
+              data-media-start="4.0"
+              data-track-index="0"
+              muted
+              playsinline
+            ></video>
+            <div class="s12-loc-scrim" data-layout-ignore="true"></div>
+            <div class="s12-loc-cap">
+              <div class="s12-loc-tag">TITIK 02 · KORIDOR BRT</div>
+              <div class="s12-loc-name">Halte TransJakarta</div>
+            </div>
+          </div>
+          <div class="s12-loc-card">
+            <video
+              id="s12-vid-krl"
+              class="clip s12-loc-video"
+              src="assets/footage/orang-yang-berjalan-distasiun-krl-jakarta.mp4"
+              data-start="27.6"
+              data-duration="6.6"
+              data-media-start="2.0"
+              data-track-index="1"
+              muted
+              playsinline
+            ></video>
+            <div class="s12-loc-scrim" data-layout-ignore="true"></div>
+            <div class="s12-loc-cap">
+              <div class="s12-loc-tag">TITIK 03 · STASIUN REL</div>
+              <div class="s12-loc-name">Stasiun KRL Commuter Line</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Referensi & Dokumentasi Visual -->
+      <div id="s12-p4" class="s12-panel">
+        <div>
+          <h3 class="s12-panel-h3">4. Kajian Referensi &amp; Dokumentasi Visual</h3>
+          <p class="s12-panel-sub">Menyandingkan data primer mahasiswa dengan kajian literatur serta potret kondisi lapangan.</p>
+        </div>
+        <div class="s12-two-col">
+          <div class="s12-ref-card">
+            <div class="s12-chip-idx" style="color:#c83232;">LITERATUR &amp; RUJUKAN</div>
+            <div class="s12-ref-item">&bull; ITDP Indonesia (2024) — Reformasi &amp; Pangsa Transportasi Publik Jakarta</div>
+            <div class="s12-ref-item">&bull; Data Primer — Survei 56 Mahasiswa Telkom University Jakarta</div>
+            <div class="s12-ref-item">&bull; Kerangka Nilai Pancasila (Sila 2 &amp; 5) &amp; SDGs 9, 13, 17</div>
+          </div>
+          <div class="s12-doc-box">
+            <video
+              id="s12-vid-doc"
+              class="clip s12-loc-video"
+              src="assets/footage/mrt-halte.mp4"
+              data-start="34.2"
+              data-duration="12.6"
+              data-media-start="2.0"
+              data-track-index="0"
+              muted
+              playsinline
+            ></video>
+            <div class="s12-loc-scrim" data-layout-ignore="true"></div>
+            <div class="s12-loc-cap">
+              <div class="s12-loc-tag">DOKUMENTASI VISUAL</div>
+              <div class="s12-loc-name">Kondisi Fasilitas &amp; Kegiatan Lapangan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var st1 = document.getElementById("s12-st1");
+      var st2 = document.getElementById("s12-st2");
+      var st3 = document.getElementById("s12-st3");
+      var st4 = document.getElementById("s12-st4");
+
+      gsap.set(["#s12-p2", "#s12-p3", "#s12-p4"], { opacity: 0, visibility: "hidden" });
+
+      tl.fromTo("#s12-p1", { opacity: 0.2, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0);
+      // 6 Factors synced to spoken enumeration in p3-2 (~15.4 -> 21.8s)
+      [15.4, 16.5, 17.6, 18.6, 19.7, 20.8].forEach(function (t, i) {
+        tl.fromTo("#s12-f" + i, { opacity: 0.18, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, t);
+      });
+
+      // Step 2: Wawancara (~23.4s)
+      tl.to("#s12-p1", { opacity: 0, y: -16, duration: 0.28 }, 23.25);
+      tl.set("#s12-p1", { visibility: "hidden" }, 23.55);
+      tl.call(function () { st1.classList.remove("s12-active"); st2.classList.add("s12-active"); }, null, 23.45);
+      tl.set("#s12-p2", { visibility: "visible" }, 23.58);
+      tl.fromTo("#s12-p2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" }, 23.58);
+
+      // Step 3: Observasi 3 lokasi (~27.6s)
+      tl.to("#s12-p2", { opacity: 0, y: -16, duration: 0.28 }, 27.45);
+      tl.set("#s12-p2", { visibility: "hidden" }, 27.75);
+      tl.call(function () { st2.classList.remove("s12-active"); st3.classList.add("s12-active"); }, null, 27.65);
+      tl.set("#s12-p3", { visibility: "visible" }, 27.78);
+      tl.fromTo("#s12-p3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" }, 27.78);
+
+      // Step 4: Referensi & Dokumentasi (~34.2s)
+      tl.to("#s12-p3", { opacity: 0, y: -16, duration: 0.28 }, 34.05);
+      tl.set("#s12-p3", { visibility: "hidden" }, 34.35);
+      tl.call(function () { st3.classList.remove("s12-active"); st4.classList.add("s12-active"); }, null, 34.25);
+      tl.set("#s12-p4", { visibility: "visible" }, 34.38);
+      tl.fromTo("#s12-p4", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" }, 34.38);
+
+      tl.to("#s12-stage", { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 46.4);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-12-proses"] = tl;
+    })();
+  </script>
+</template>

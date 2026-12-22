@@ -1,0 +1,346 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141923;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #f4f1ec;
+    }
+    .s9-stage { position: absolute; inset: 0; z-index: 4; }
+    .s9-header {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid rgba(244, 241, 236, 0.16);
+      padding-bottom: 16px;
+    }
+    .s9-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+    }
+    .s9-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #f4f1ec;
+    }
+    .s9-step-tag {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(63, 126, 68, 0.28);
+      border: 1px solid rgba(134, 239, 172, 0.5);
+      padding: 8px 18px;
+      border-radius: 6px;
+    }
+    .s9-cards {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 228px;
+      height: 626px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    .s9-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(244, 241, 236, 0.16);
+      border-top: 10px solid #1f7a63;
+      background: #1a2130;
+    }
+    .s9-card.s9-green { border-top-color: #3f7e44; }
+    .s9-card-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      z-index: 1;
+    }
+    .s9-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20, 25, 35, 0.72) 0%, rgba(20, 25, 35, 0.86) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .s9-card-inner {
+      position: relative;
+      z-index: 4;
+      height: 100%;
+      padding: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s9-card-top {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+    .s9-icon-box {
+      width: 96px;
+      height: 96px;
+      background: rgba(20, 25, 35, 0.84);
+      border: 1px solid rgba(244, 241, 236, 0.22);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s9-card-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 600;
+      color: #5eead4;
+      margin-bottom: 6px;
+    }
+    .s9-green .s9-card-kicker { color: #86efac; }
+    .s9-card-title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.14;
+      color: #f4f1ec;
+    }
+    .s9-card-desc { font-size: 25px; line-height: 1.42; color: #e2ddd3; }
+    .s9-board-panel {
+      background: rgba(20, 25, 35, 0.86);
+      border: 1px solid rgba(244, 241, 236, 0.18);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .s9-board-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .s9-board-lbl {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 600;
+      color: #d9d3c7;
+    }
+    .s9-ontime-pill {
+      background: #1f7a63;
+      color: #f4f1ec;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 6px;
+    }
+    .s9-timetable { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+    .s9-slot {
+      background: #1d2432;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 26px;
+      font-weight: 700;
+      color: #5eead4;
+    }
+    .s9-progress-track { width: 100%; height: 10px; background: #263144; border-radius: 6px; overflow: hidden; }
+    .s9-progress-fill { width: 100%; height: 100%; background: #1f7a63; transform-origin: left center; }
+    .s9-voucher-wrap {
+      background: rgba(20, 25, 35, 0.86);
+      border: 2px dashed #4ade80;
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s9-poin-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .s9-poin-lbl {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 600;
+      color: #d9d3c7;
+    }
+    .s9-poin-val {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 32px;
+      font-weight: 800;
+      color: #86efac;
+    }
+    .s9-incentive-strip {
+      background: #1d2432;
+      border: 2px solid #4ade80;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      color: #86efac;
+      text-align: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-9-sdg13" data-duration="10.0" data-fps="30" data-width="1920" data-height="1080">
+    <div id="s9-stage" class="s9-stage">
+      <div id="s9-header" class="s9-header">
+        <div>
+          <div class="s9-kicker">AKSI IKLIM &amp; KEANDALAN LAYANAN</div>
+          <h2 class="s9-title">SDG 13: Transportasi Rendah Emisi</h2>
+        </div>
+        <div class="s9-step-tag">LANGKAH 2 / 3</div>
+      </div>
+
+      <div class="s9-cards">
+        <!-- Left Card: Real KRL Station Backdrop + Timetable -->
+        <div id="s9-card-1" class="s9-card">
+          <video
+            id="s9-vid-krl"
+            class="clip s9-card-video"
+            src="assets/footage/video-krl-jakarta.mp4"
+            data-start="0"
+            data-duration="10.0"
+            data-media-start="0"
+            data-playback-rate="0.68"
+            data-track-index="0"
+            muted
+            playsinline
+          ></video>
+          <div class="s9-card-scrim" data-layout-ignore="true"></div>
+          <div class="s9-card-inner">
+            <div>
+              <div class="s9-card-top">
+                <div class="s9-icon-box" data-layout-ignore="true">
+                  <svg width="56" height="56" viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="24" fill="none" stroke="#5EEAD4" stroke-width="4" />
+                    <line x1="32" y1="32" x2="32" y2="16" stroke="#F4F1EC" stroke-width="4" stroke-linecap="round" />
+                    <line id="s9-hand" x1="32" y1="32" x2="46" y2="32" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="32" cy="32" r="3.5" fill="#F4F1EC" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="s9-card-kicker">KEPASTIAN OPERASIONAL</div>
+                  <h3 class="s9-card-title">Ketepatan Jadwal Angkutan</h3>
+                </div>
+              </div>
+              <p class="s9-card-desc">Headway konsisten agar waktu perjalanan mahasiswa menuju kampus terukur.</p>
+            </div>
+            <div class="s9-board-panel">
+              <div class="s9-board-status">
+                <span class="s9-board-lbl">HEADWAY 10 MNT</span>
+                <span id="s9-ontime" class="s9-ontime-pill">TEPAT WAKTU</span>
+              </div>
+              <div class="s9-timetable">
+                <div id="s9-sl0" class="s9-slot">07:00</div>
+                <div id="s9-sl1" class="s9-slot">07:10</div>
+                <div id="s9-sl2" class="s9-slot">07:20</div>
+              </div>
+              <div class="s9-progress-track" data-layout-ignore="true">
+                <div id="s9-headway-bar" class="s9-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Real MRT Backdrop + Poin Hijau Komuter Kampus -->
+        <div id="s9-card-2" class="s9-card s9-green">
+          <video
+            id="s9-vid-mrt"
+            class="clip s9-card-video"
+            src="assets/footage/mrt-halte-2.mp4"
+            data-start="0"
+            data-duration="10.0"
+            data-media-start="12"
+            data-track-index="0"
+            muted
+            playsinline
+          ></video>
+          <div class="s9-card-scrim" data-layout-ignore="true"></div>
+          <div class="s9-card-inner">
+            <div>
+              <div class="s9-card-top">
+                <div class="s9-icon-box" data-layout-ignore="true">
+                  <svg width="56" height="56" viewBox="0 0 64 64">
+                    <path id="s9-leaf-edge" d="M16 44 C16 24, 34 14, 50 14 C50 32, 38 48, 16 44 Z" fill="none" stroke="#86EFAC" stroke-width="4" stroke-linejoin="round" />
+                    <path id="s9-leaf-vein" d="M16 44 C26 36, 36 28, 44 20" fill="none" stroke="#86EFAC" stroke-width="3.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="s9-card-kicker">DORONGAN PERILAKU</div>
+                  <h3 class="s9-card-title">Insentif Ramah Lingkungan</h3>
+                </div>
+              </div>
+              <p class="s9-card-desc">Program apresiasi di kampus bagi pengguna rutin transportasi publik.</p>
+            </div>
+            <div id="s9-voucher-wrap" class="s9-voucher-wrap">
+              <div class="s9-poin-row">
+                <span class="s9-poin-lbl">REWARD KOMUTER</span>
+                <span id="s9-poin-num" class="s9-poin-val">+0 POIN</span>
+              </div>
+              <div class="s9-incentive-strip">POIN HIJAU KOMUTER KAMPUS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function prep(id) {
+        var el = document.getElementById(id);
+        var l = el.getTotalLength ? el.getTotalLength() : 140;
+        el.style.strokeDasharray = l + " " + l;
+        return l;
+      }
+      var lLeaf = prep("s9-leaf-edge");
+      var lVein = prep("s9-leaf-vein");
+      var poinNum = document.getElementById("s9-poin-num");
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s9-header", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0);
+      tl.fromTo("#s9-card-1", { opacity: 0.2, y: 20 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 0.2);
+      tl.fromTo("#s9-hand", { rotation: -120, transformOrigin: "32px 32px" }, { rotation: 0, duration: 1.4, ease: "power3.out" }, 2.2);
+      tl.fromTo("#s9-headway-bar", { scaleX: 0 }, { scaleX: 1, duration: 2.0, ease: "power2.inOut" }, 3.4);
+      tl.fromTo("#s9-sl0", { opacity: 0.4, borderColor: "#334155" }, { opacity: 1, borderColor: "#5EEAD4", duration: 0.25 }, 3.6);
+      tl.fromTo("#s9-sl1", { opacity: 0.4, borderColor: "#334155" }, { opacity: 1, borderColor: "#5EEAD4", duration: 0.25 }, 4.2);
+      tl.fromTo("#s9-sl2", { opacity: 0.4, borderColor: "#334155" }, { opacity: 1, borderColor: "#86EFAC", duration: 0.25 }, 4.8);
+      tl.fromTo("#s9-ontime", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.28 }, 5.1);
+
+      tl.fromTo("#s9-card-2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 5.6);
+      tl.fromTo("#s9-leaf-edge", { strokeDashoffset: lLeaf }, { strokeDashoffset: 0, duration: 0.85 }, 6.0);
+      tl.fromTo("#s9-leaf-vein", { strokeDashoffset: lVein }, { strokeDashoffset: 0, duration: 0.5 }, 6.5);
+      tl.fromTo("#s9-voucher-wrap", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }, 6.6);
+      var steps = 36;
+      var easeP = gsap.parseEase("power2.out");
+      for (var p = 0; p <= steps; p++) {
+        tl.set(poinNum, { textContent: "+" + Math.round(150 * easeP(p / steps)) + " POIN" }, 6.8 + (1.4 * p) / steps);
+      }
+
+      tl.to("#s9-stage", { opacity: 0, x: -32, duration: 0.22, ease: "power3.in" }, 9.75);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-9-sdg13"] = tl;
+    })();
+  </script>
+</template>

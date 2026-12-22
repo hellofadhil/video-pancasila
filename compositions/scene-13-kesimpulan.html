@@ -1,0 +1,226 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141923;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #f4f1ec;
+    }
+    .s13-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s13-scrim-a {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 25, 35, 0.84) 0%, rgba(20, 25, 35, 0.42) 55%, rgba(20, 25, 35, 0.62) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .s13-scrim-b {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 25, 35, 0.86) 0%, rgba(20, 25, 35, 0.56) 50%, rgba(20, 25, 35, 0.68) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .s13-stage { position: absolute; inset: 0; z-index: 4; }
+    .s13-top-kicker {
+      position: absolute;
+      left: 140px;
+      top: 76px;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #d99b26;
+      text-transform: uppercase;
+    }
+    /* Part A: 4 Influencing Factors Row */
+    .s13-part-a {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      bottom: 210px;
+    }
+    .s13-a-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 56px;
+      font-weight: 700;
+      color: #f4f1ec;
+      line-height: 1.16;
+      max-width: 1120px;
+      margin-bottom: 34px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+    .s13-keywords {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .s13-kw {
+      background: rgba(20, 25, 35, 0.8);
+      border: 1px solid rgba(244, 241, 236, 0.2);
+      border-top: 5px solid #d99b26;
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: #f4f1ec;
+      text-align: center;
+    }
+    /* Part B: Golden Skyline + Editorial Pull Quote + Priority Badge */
+    .s13-part-b {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 180px 110px 180px;
+      text-align: center;
+    }
+    .s13-quote-line {
+      width: 96px;
+      height: 4px;
+      background: #d99b26;
+      margin-bottom: 28px;
+    }
+    .s13-quote {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #f4f1ec;
+      max-width: 1320px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    }
+    .s13-quote-accent { color: #f6c453; }
+    .s13-priority-bar {
+      margin-top: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      background: rgba(20, 25, 35, 0.84);
+      border: 1px solid rgba(31, 122, 99, 0.65);
+      border-radius: 10px;
+      padding: 16px 30px;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      color: #f4f1ec;
+    }
+    .s13-p-lbl { color: #5eead4; }
+  </style>
+
+  <div id="root" data-composition-id="scene-13-kesimpulan" data-duration="38.9" data-fps="30" data-width="1920" data-height="1080">
+    <!-- Reflective Train Sequence (0.0 -> 17.5s) -->
+    <video
+      id="s13-vid-krl"
+      class="clip s13-video"
+      src="assets/footage/video-krl-jakarta.mp4"
+      data-start="0"
+      data-duration="8.8"
+      data-media-start="0"
+      data-playback-rate="0.78"
+      data-track-index="0"
+      muted
+      playsinline
+      style="z-index: 1"
+    ></video>
+    <video
+      id="s13-vid-crowd"
+      class="clip s13-video"
+      src="assets/footage/kerumunan-naik-krl-jakarta.mp4"
+      data-start="8.7"
+      data-duration="8.8"
+      data-media-start="1.0"
+      data-track-index="0"
+      muted
+      playsinline
+      style="z-index: 1"
+    ></video>
+    <!-- Majestic Aerial Semanggi Finale (17.4 -> 38.9s) -->
+    <video
+      id="s13-vid-drone"
+      class="clip s13-video"
+      src="assets/footage/pemandangan-jakarta-drone.mp4"
+      data-start="17.4"
+      data-duration="21.5"
+      data-media-start="7.0"
+      data-track-index="0"
+      muted
+      playsinline
+      style="z-index: 1"
+    ></video>
+
+    <div id="s13-scrim-a" class="s13-scrim-a" data-layout-ignore="true"></div>
+    <div id="s13-scrim-b" class="s13-scrim-b" data-layout-ignore="true"></div>
+
+    <div id="s13-stage" class="s13-stage">
+      <div class="s13-top-kicker">BABAK 4 · KESIMPULAN</div>
+
+      <div id="s13-part-a" class="s13-part-a">
+        <h2 class="s13-a-title">Pilihan mobilitas tidak pernah berdiri sendiri.</h2>
+        <div class="s13-keywords">
+          <div id="s13-kw0" class="s13-kw">Jarak</div>
+          <div id="s13-kw1" class="s13-kw">Waktu Tempuh</div>
+          <div id="s13-kw2" class="s13-kw">Biaya</div>
+          <div id="s13-kw3" class="s13-kw">Akses Fasilitas</div>
+        </div>
+      </div>
+
+      <div id="s13-part-b" class="s13-part-b">
+        <div class="s13-quote-line"></div>
+        <h2 class="s13-quote">
+          &ldquo;Saat fasilitas semakin memadai,<br />
+          <span class="s13-quote-accent">beralih ke transportasi umum</span><br />
+          menjadi lebih mudah.&rdquo;
+        </h2>
+        <div id="s13-priority" class="s13-priority-bar">
+          <span class="s13-p-lbl">PRIORITAS RESPONDEN:</span>
+          <span>Shuttle 64,3%</span>
+          <span>&bull;</span>
+          <span>Tarif Khusus 62,5%</span>
+          <span>&bull;</span>
+          <span>Trotoar Aman 60,7%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      gsap.set(["#s13-part-b", "#s13-scrim-b"], { opacity: 0 });
+      gsap.set("#s13-part-b", { visibility: "hidden" });
+
+      tl.fromTo("#s13-part-a", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.3);
+      // 4 keywords synced to p3-3 (~12.8 -> 16.0s)
+      [12.8, 13.7, 14.6, 15.6].forEach(function (t, i) {
+        tl.fromTo("#s13-kw" + i, { opacity: 0.15, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, t);
+      });
+
+      // Transition to aerial Semanggi quote (~17.3s)
+      tl.to(["#s13-part-a", "#s13-scrim-a"], { opacity: 0, y: -16, duration: 0.55, ease: "power2.inOut" }, 17.15);
+      tl.to("#s13-scrim-b", { opacity: 1, duration: 0.55, ease: "power2.out" }, 17.3);
+      tl.set("#s13-part-b", { visibility: "visible" }, 17.45);
+      tl.fromTo("#s13-part-b", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 17.45);
+      tl.fromTo("#s13-priority", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 31.8);
+
+      tl.to("#s13-stage", { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 38.3);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-13-kesimpulan"] = tl;
+    })();
+  </script>
+</template>

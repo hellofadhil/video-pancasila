@@ -1,0 +1,114 @@
+name: Render Video (HyperFrames)
+
+on:
+  workflow_dispatch:
+    inputs:
+      fps:
+        description: "Frame rate output (60fps = 2x lebih lama)"
+        required: true
+        type: choice
+        default: "30"
+        options:
+          - "30"
+          - "60"
+      quality:
+        description: "Kualitas render HyperFrames"
+        required: true
+        type: choice
+        default: "looks"
+        options:
+          - looks
+          - delivery
+          - standard
+          - draft
+      output_name:
+        description: "Nama file output MP4"
+        required: true
+        type: string
+        default: "pancasila_1080p30.mp4"
+      kora_path:
+        description: "Folder tujuan di Kora Drive"
+        required: true
+        type: string
+        default: "Pancasila"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Cache HyperFrames & Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+            ~/.cache/ms-playwright
+          key: hyperframes-linux-${{ runner.os }}-v1
+
+      - name: Verify HyperFrames CLI & browser
+        run: |
+          npx --yes hyperframes@0.9.104 --version
+          npx --yes hyperframes@0.9.104 browser ensure
+
+      - name: Check required media files
+        run: |
+          test -f "index.html"
+          test -f "assets/vendor/gsap.min.js"
+          for f in p1-1 p1-2 p1-3 p2-1 p2-1b p2-2 p2-3 p3-1 p3-2 p3-3; do
+            test -f "assets/audio/processed/${f}.m4a"
+          done
+          test -f "assets/wawancara/transum-1.mp4"
+          test -f "assets/wawancara/transum-2-s11.mp4"
+          test -f "assets/wawancara/transum-2-s12.mp4"
+          test -f "assets/wawancara/pribadi-1-trimmed.mp4"
+          test -f "assets/wawancara/pribadi-2.mp4"
+          ls -lh assets/audio/processed/ assets/wawancara/ assets/footage/ assets/images/
+
+      - name: Render MP4 (${{ inputs.fps }} fps · ${{ inputs.quality }})
+        env:
+          HF_DISABLE_TELEMETRY: "1"
+        run: |
+          mkdir -p renders
+          npx --yes hyperframes@0.9.104 render \
+            --fps "${{ inputs.fps }}" \
+            --quality "${{ inputs.quality }}" \
+            --browser-timeout 180 \
+            --workers auto \
+            --output "renders/${{ inputs.output_name }}"
+
+      - name: Verify rendered output
+        run: |
+          ls -lh "renders/${{ inputs.output_name }}"
+          ffprobe -v error \
+            -show_entries format=duration,size \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate \
+            -of default=noprint_wrappers=1 \
+            "renders/${{ inputs.output_name }}"
+
+      - name: Upload MP4 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pancasila-video-${{ inputs.fps }}fps-${{ inputs.quality }}
+          path: "renders/${{ inputs.output_name }}"
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload MP4 to Kora Drive (/${{ inputs.kora_path }})
+        env:
+          KORA_API_KEY: ${{ secrets.KORA_API_KEY }}
+        run: |
+          node scripts/upload-kora.mjs "renders/${{ inputs.output_name }}" "${{ inputs.kora_path }}"

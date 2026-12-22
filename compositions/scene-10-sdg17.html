@@ -1,0 +1,270 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141923;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #f4f1ec;
+    }
+    .s10-bg-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      opacity: 0.16;
+      z-index: 1;
+    }
+    .s10-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 25, 35, 0.72);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .s10-stage { position: absolute; inset: 0; z-index: 4; }
+    .s10-header {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid rgba(244, 241, 236, 0.16);
+      padding-bottom: 16px;
+    }
+    .s10-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #d99b26;
+      margin-bottom: 6px;
+    }
+    .s10-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #f4f1ec;
+    }
+    .s10-step-tag {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      color: #93c5fd;
+      background: rgba(25, 72, 106, 0.45);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      padding: 8px 18px;
+      border-radius: 6px;
+    }
+    .s10-hub-stage {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 228px;
+      height: 626px;
+    }
+    .s10-beams-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .s10-col-left, .s10-col-right {
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      width: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s10-col-left { left: 0; }
+    .s10-col-right { right: 0; }
+    .s10-node {
+      height: 266px;
+      background: rgba(29, 36, 50, 0.92);
+      border: 2px solid #2e384b;
+      border-top: 8px solid #d99b26;
+      border-radius: 14px;
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s10-node.s10-n-teal { border-top-color: #1f7a63; }
+    .s10-node.s10-n-red { border-top-color: #c83232; }
+    .s10-node-idx {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 600;
+      color: #d99b26;
+    }
+    .s10-n-teal .s10-node-idx { color: #5eead4; }
+    .s10-n-red .s10-node-idx { color: #f06558; }
+    .s10-node-name {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 35px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #f4f1ec;
+    }
+    .s10-node-role { font-size: 24px; color: #d1cdc3; }
+    .s10-center-hub {
+      position: absolute;
+      left: 520px;
+      right: 520px;
+      top: 56px;
+      bottom: 56px;
+      background: rgba(20, 25, 35, 0.95);
+      border: 3px solid #d99b26;
+      border-radius: 18px;
+      padding: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .s10-hub-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #d99b26;
+    }
+    .s10-hub-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.14;
+      color: #f4f1ec;
+    }
+    .s10-outcome-badge {
+      background: #1f7a63;
+      color: #f4f1ec;
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 28px;
+      font-weight: 800;
+      padding: 14px 32px;
+      border-radius: 10px;
+      letter-spacing: 0.03em;
+    }
+    .s10-fare-note {
+      font-size: 23px;
+      color: #d9d3c7;
+      line-height: 1.38;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-10-sdg17" data-duration="16.45" data-fps="30" data-width="1920" data-height="1080">
+    <video
+      id="s10-vid-bg"
+      class="clip s10-bg-video"
+      src="assets/footage/pemandangan-jakarta-drone.mp4"
+      data-start="0"
+      data-duration="16.45"
+      data-media-start="10.0"
+      data-track-index="0"
+      muted
+      playsinline
+    ></video>
+    <div class="s10-scrim" data-layout-ignore="true"></div>
+
+    <div id="s10-stage" class="s10-stage">
+      <div id="s10-header" class="s10-header">
+        <div>
+          <div class="s10-kicker">KEMITRAAN UNTUK TUJUAN</div>
+          <h2 class="s10-title">SDG 17: Kolaborasi Multipihak</h2>
+        </div>
+        <div class="s10-step-tag">LANGKAH 3 / 3</div>
+      </div>
+
+      <div class="s10-hub-stage">
+        <svg class="s10-beams-svg" viewBox="0 0 1640 626" data-layout-ignore="true">
+          <path id="s10-b0" d="M 420 156 C 470 156, 480 250, 520 250" fill="none" stroke="#D99B26" stroke-width="5" stroke-linecap="round" />
+          <path id="s10-b1" d="M 420 470 C 470 470, 480 376, 520 376" fill="none" stroke="#D99B26" stroke-width="5" stroke-linecap="round" />
+          <path id="s10-b2" d="M 1220 156 C 1170 156, 1160 250, 1120 250" fill="none" stroke="#D99B26" stroke-width="5" stroke-linecap="round" />
+          <path id="s10-b3" d="M 1220 470 C 1170 470, 1160 376, 1120 376" fill="none" stroke="#D99B26" stroke-width="5" stroke-linecap="round" />
+        </svg>
+
+        <div class="s10-col-left">
+          <div id="s10-n0" class="s10-node s10-n-red">
+            <div class="s10-node-idx">01 · EKOSISTEM</div>
+            <div class="s10-node-name">Kampus</div>
+            <div class="s10-node-role">Kebijakan &amp; feeder mahasiswa</div>
+          </div>
+          <div id="s10-n1" class="s10-node">
+            <div class="s10-node-idx">02 · REGULATOR</div>
+            <div class="s10-node-name">Pemprov DKI Jakarta</div>
+            <div class="s10-node-role">Regulasi &amp; dukungan anggaran</div>
+          </div>
+        </div>
+
+        <div id="s10-outcome" class="s10-center-hub">
+          <div class="s10-hub-kicker">HASIL KOLABORASI SDG 17</div>
+          <h3 class="s10-hub-title">Subsidi Tarif Khusus Mahasiswa</h3>
+          <p class="s10-fare-note">Akses transportasi umum lebih terjangkau &amp; inklusif bagi seluruh civitas akademika</p>
+          <div id="s10-outcome-badge" class="s10-outcome-badge">AKSES INKLUSIF</div>
+        </div>
+
+        <div class="s10-col-right">
+          <div id="s10-n2" class="s10-node s10-n-teal">
+            <div class="s10-node-idx">03 · LAYANAN</div>
+            <div class="s10-node-name">Operator Transportasi</div>
+            <div class="s10-node-role">Integrasi rute &amp; armada</div>
+          </div>
+          <div id="s10-n3" class="s10-node s10-n-teal">
+            <div class="s10-node-idx">04 · KOMUNITAS</div>
+            <div class="s10-node-name">Organisasi Mahasiswa</div>
+            <div class="s10-node-role">Advokasi &amp; kampanye adopsi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function prep(id) {
+        var el = document.getElementById(id);
+        var l = el.getTotalLength ? el.getTotalLength() : 160;
+        el.style.strokeDasharray = l + " " + l;
+        return l;
+      }
+      var lb0 = prep("s10-b0"), lb1 = prep("s10-b1"), lb2 = prep("s10-b2"), lb3 = prep("s10-b3");
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s10-header", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0);
+      tl.fromTo("#s10-outcome", { opacity: 0.25, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.42, ease: "power4.out" }, 0.3);
+
+      // 4 Stakeholders synced to p2-3.m4a
+      tl.fromTo("#s10-n0", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 4.8);
+      tl.fromTo("#s10-b0", { strokeDashoffset: lb0 }, { strokeDashoffset: 0, duration: 0.5 }, 5.1);
+
+      tl.fromTo("#s10-n1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 6.2);
+      tl.fromTo("#s10-b1", { strokeDashoffset: lb1 }, { strokeDashoffset: 0, duration: 0.5 }, 6.5);
+
+      tl.fromTo("#s10-n2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 8.6);
+      tl.fromTo("#s10-b2", { strokeDashoffset: lb2 }, { strokeDashoffset: 0, duration: 0.5 }, 8.9);
+
+      tl.fromTo("#s10-n3", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 10.9);
+      tl.fromTo("#s10-b3", { strokeDashoffset: lb3 }, { strokeDashoffset: 0, duration: 0.5 }, 11.2);
+
+      tl.to("#s10-outcome", { scale: 1.03, borderColor: "#F6C453", duration: 0.38, ease: "power3.out" }, 12.8);
+      tl.fromTo("#s10-outcome-badge", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" }, 13.2);
+
+      tl.to("#s10-stage", { opacity: 0, x: -32, duration: 0.22, ease: "power3.in" }, 16.2);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-10-sdg17"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,387 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141923;
+      font-family: var(--font-body, "Open Sans", sans-serif);
+      color: #f4f1ec;
+    }
+    .s8-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(244, 241, 236, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 241, 236, 0.035) 1px, transparent 1px);
+      background-size: 120px 120px;
+      pointer-events: none;
+    }
+    .s8-stage { position: absolute; inset: 0; z-index: 4; }
+    .s8-header {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid rgba(244, 241, 236, 0.16);
+      padding-bottom: 16px;
+    }
+    .s8-kicker {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #d99b26;
+      margin-bottom: 6px;
+    }
+    .s8-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #f4f1ec;
+    }
+    .s8-step-tag {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 600;
+      color: #fd8b56;
+      background: rgba(253, 105, 37, 0.14);
+      border: 1px solid rgba(253, 105, 37, 0.5);
+      padding: 8px 18px;
+      border-radius: 6px;
+    }
+    /* Part A: 3 Official UN SDG Cards */
+    .s8-roadmap-wrap {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 244px;
+      height: 580px;
+    }
+    .s8-roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      height: 460px;
+      margin-top: 32px;
+    }
+    .s8-step-card {
+      background: #1d2432;
+      border: 2px solid #2e384b;
+      border-top: 10px solid #fd6925;
+      border-radius: 14px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s8-step-card.s8-c2 { border-top-color: #3f7e44; }
+    .s8-step-card.s8-c3 { border-top-color: #2f75a8; }
+    .s8-sdg-badge {
+      display: inline-block;
+      background: #fd6925;
+      color: #ffffff;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 22px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+    .s8-c2 .s8-sdg-badge { background: #3f7e44; }
+    .s8-c3 .s8-sdg-badge { background: #19486a; }
+    .s8-sdg-title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #f4f1ec;
+      margin-bottom: 14px;
+    }
+    .s8-sdg-sub { font-size: 25px; line-height: 1.42; color: #d1cdc3; }
+    /* Part B: SDG 9 Route Schematic + Mini Authentic MRT/Pedestrian Video */
+    .s8-sdg9-panel {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 226px;
+      height: 632px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .s8-map-card {
+      flex: 1;
+      background: #1d2432;
+      border: 2px solid #2e384b;
+      border-top: 8px solid #fd6925;
+      border-radius: 14px;
+      padding: 26px 36px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s8-sdg9-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .s8-sdg9-h3 {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 34px;
+      font-weight: 800;
+      color: #fd8b56;
+    }
+    .s8-sdg9-sub {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 20px;
+      color: #d1cdc3;
+    }
+    .s8-corridor-wrap { width: 100%; height: 300px; }
+    .s8-bottom-row {
+      height: 186px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+    .s8-trotoar-card {
+      background: #1d2432;
+      border: 2px solid #1f7a63;
+      border-radius: 14px;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .s8-trotoar-title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 32px;
+      font-weight: 800;
+      color: #5eead4;
+      margin-bottom: 6px;
+    }
+    .s8-trotoar-sub { font-size: 23px; color: #d9d3c7; line-height: 1.35; }
+    .s8-mini-vid-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(217, 155, 38, 0.55);
+      background: #0e1219;
+    }
+    .s8-mini-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .s8-mini-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 25, 35, 0.78) 0%, rgba(20, 25, 35, 0.1) 60%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .s8-mini-lbl {
+      position: absolute;
+      left: 18px;
+      bottom: 12px;
+      z-index: 3;
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 19px;
+      font-weight: 600;
+      color: #f4f1ec;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-8-sdg9" data-duration="19.3" data-fps="30" data-width="1920" data-height="1080">
+    <div class="s8-grid-lines" data-layout-ignore="true"></div>
+
+    <div id="s8-stage" class="s8-stage">
+      <div id="s8-header" class="s8-header">
+        <div>
+          <div class="s8-kicker">TUJUAN PEMBANGUNAN BERKELANJUTAN</div>
+          <h2 class="s8-title">3 Langkah Strategis Mobilitas</h2>
+        </div>
+        <div id="s8-step-tag" class="s8-step-tag">PETA JALAN SDGs</div>
+      </div>
+
+      <!-- Part A: 3 Official SDG Cards -->
+      <div id="s8-roadmap-wrap" class="s8-roadmap-wrap">
+        <div class="s8-roadmap">
+          <div id="s8-r1" class="s8-step-card">
+            <div>
+              <div class="s8-sdg-badge">SDG 9</div>
+              <div class="s8-sdg-title">Feeder &amp; Trotoar Aman</div>
+            </div>
+            <div class="s8-sdg-sub">Koneksi langsung kampus ke halte TransJakarta dan stasiun KRL</div>
+          </div>
+          <div id="s8-r2" class="s8-step-card s8-c2">
+            <div>
+              <div class="s8-sdg-badge">SDG 13</div>
+              <div class="s8-sdg-title">Jadwal &amp; Insentif Hijau</div>
+            </div>
+            <div class="s8-sdg-sub">Ketepatan waktu angkutan serta dorongan ramah iklim di kampus</div>
+          </div>
+          <div id="s8-r3" class="s8-step-card s8-c3">
+            <div>
+              <div class="s8-sdg-badge">SDG 17</div>
+              <div class="s8-sdg-title">Kolaborasi Subsidi Tarif</div>
+            </div>
+            <div class="s8-sdg-sub">Kemitraan multipihak untuk tarif khusus mahasiswa</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: SDG 9 Shuttle Route Schematic + Safe Sidewalk + Real Pedestrian Transit Clip -->
+      <div id="s8-sdg9-panel" class="s8-sdg9-panel">
+        <div class="s8-map-card">
+          <div class="s8-sdg9-head">
+            <h3 class="s8-sdg9-h3">Langkah 1 · SDG 9: Shuttle / Feeder Kampus</h3>
+            <div class="s8-sdg9-sub">KONEKTIVITAS ANTARMODA</div>
+          </div>
+          <div class="s8-corridor-wrap">
+            <svg viewBox="0 0 1568 300" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <path d="M 312 150 C 570 150, 760 64, 1100 64" fill="none" stroke="#334155" stroke-width="5" stroke-dasharray="12 10" />
+              <path d="M 312 150 C 570 150, 760 236, 1100 236" fill="none" stroke="#334155" stroke-width="5" stroke-dasharray="12 10" />
+              <path id="s8-line-tj" d="M 312 150 C 570 150, 760 64, 1100 64" fill="none" stroke="#1F7A63" stroke-width="6" stroke-linecap="round" />
+              <path id="s8-line-krl" d="M 312 150 C 570 150, 760 236, 1100 236" fill="none" stroke="#D99B26" stroke-width="6" stroke-linecap="round" />
+
+              <rect x="28" y="88" width="286" height="124" rx="14" fill="#141923" stroke="#FD6925" stroke-width="3.5" />
+              <text x="171" y="140" font-family="Outfit, sans-serif" font-size="30" font-weight="800" fill="#FD8B56" text-anchor="middle">KAMPUS</text>
+              <text x="171" y="182" font-family="Open Sans, sans-serif" font-size="26" font-weight="600" fill="#F4F1EC" text-anchor="middle">Telkom Jakarta</text>
+
+              <g id="s8-dest-tj">
+                <rect x="1100" y="18" width="440" height="92" rx="14" fill="#141923" stroke="#1F7A63" stroke-width="3.5" />
+                <text x="1320" y="75" font-family="Outfit, sans-serif" font-size="30" font-weight="800" fill="#5EEAD4" text-anchor="middle">Halte TransJakarta</text>
+              </g>
+
+              <g id="s8-dest-krl">
+                <rect x="1100" y="190" width="440" height="92" rx="14" fill="#141923" stroke="#D99B26" stroke-width="3.5" />
+                <text x="1320" y="247" font-family="Outfit, sans-serif" font-size="30" font-weight="800" fill="#F6C453" text-anchor="middle">Stasiun KRL</text>
+              </g>
+
+              <g id="s8-shuttle-badge">
+                <rect x="492" y="120" width="332" height="58" rx="12" fill="#FD6925" />
+                <text x="658" y="159" font-family="Outfit, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">Shuttle / Feeder Bus</text>
+              </g>
+
+              <g id="s8-bus-tj">
+                <rect x="-28" y="-18" width="56" height="36" rx="8" fill="#1F7A63" stroke="#F4F1EC" stroke-width="2.5" />
+                <circle cx="-14" cy="16" r="4.5" fill="#F4F1EC" /><circle cx="14" cy="16" r="4.5" fill="#F4F1EC" />
+              </g>
+              <g id="s8-bus-krl">
+                <rect x="-28" y="-18" width="56" height="36" rx="8" fill="#D99B26" stroke="#141923" stroke-width="2.5" />
+                <circle cx="-14" cy="16" r="4.5" fill="#141923" /><circle cx="14" cy="16" r="4.5" fill="#141923" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="s8-bottom-row">
+          <div id="s8-trotoar-bar" class="s8-trotoar-card">
+            <svg width="110" height="90" viewBox="0 0 110 90" style="flex-shrink:0" data-layout-ignore="true">
+              <line x1="8" y1="78" x2="102" y2="78" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" />
+              <rect x="18" y="58" width="22" height="10" rx="2" fill="#F4F1EC" />
+              <rect x="46" y="58" width="22" height="10" rx="2" fill="#F4F1EC" />
+              <rect x="74" y="58" width="22" height="10" rx="2" fill="#F4F1EC" />
+              <circle cx="55" cy="24" r="14" fill="none" stroke="#D99B26" stroke-width="3.5" />
+              <line x1="55" y1="38" x2="55" y2="54" stroke="#D99B26" stroke-width="3.5" />
+            </svg>
+            <div>
+              <div class="s8-trotoar-title">Trotoar Aman &amp; Terhubung</div>
+              <div class="s8-trotoar-sub">Akses pejalan kaki menerus dengan penyeberangan &amp; penerangan layak</div>
+            </div>
+          </div>
+
+          <div class="s8-mini-vid-box">
+            <video
+              id="s8-vid-mrt"
+              class="clip s8-mini-video"
+              src="assets/footage/mrt-halte.mp4"
+              data-start="7.7"
+              data-duration="11.6"
+              data-media-start="1.0"
+              data-track-index="0"
+              muted
+              playsinline
+            ></video>
+            <div class="s8-mini-scrim" data-layout-ignore="true"></div>
+            <div class="s8-mini-lbl">AKSES PEJALAN KAKI · MRT JAKARTA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function prep(id) {
+        var el = document.getElementById(id);
+        var l = el.getTotalLength ? el.getTotalLength() : 800;
+        el.style.strokeDasharray = l + " " + l;
+        return l;
+      }
+      function bezPt(p0, p1, p2, p3, u) {
+        var m = 1 - u;
+        return {
+          x: m * m * m * p0[0] + 3 * m * m * u * p1[0] + 3 * m * u * u * p2[0] + u * u * u * p3[0],
+          y: m * m * m * p0[1] + 3 * m * m * u * p1[1] + 3 * m * u * u * p2[1] + u * u * u * p3[1]
+        };
+      }
+
+      var lTj = prep("s8-line-tj");
+      var lKrl = prep("s8-line-krl");
+
+      var tl = gsap.timeline({ paused: true });
+      gsap.set("#s8-sdg9-panel", { opacity: 0, visibility: "hidden" });
+      gsap.set(["#s8-bus-tj", "#s8-bus-krl"], { opacity: 0 });
+
+      tl.fromTo("#s8-header", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0);
+      tl.fromTo("#s8-r1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 2.8);
+      tl.fromTo("#s8-r2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 4.0);
+      tl.fromTo("#s8-r3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 5.1);
+
+      tl.to(["#s8-r2", "#s8-r3"], { opacity: 0.35, duration: 0.25 }, 6.95);
+      tl.to("#s8-r1", { y: -10, borderColor: "#FD6925", duration: 0.28 }, 6.95);
+      tl.to("#s8-roadmap-wrap", { opacity: 0, scale: 0.96, duration: 0.28, ease: "power3.in" }, 7.38);
+      tl.set("#s8-roadmap-wrap", { visibility: "hidden" }, 7.68);
+      tl.set("#s8-step-tag", { textContent: "LANGKAH 1 / 3" }, 7.68);
+
+      tl.set("#s8-sdg9-panel", { visibility: "visible" }, 7.72);
+      tl.fromTo("#s8-sdg9-panel", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 7.72);
+      tl.fromTo("#s8-shuttle-badge", { opacity: 0, scale: 0.85, transformOrigin: "658px 149px" }, { opacity: 1, scale: 1, duration: 0.38, ease: "power4.out" }, 9.2);
+      tl.fromTo("#s8-line-tj", { strokeDashoffset: lTj }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 10.4);
+      tl.fromTo("#s8-line-krl", { strokeDashoffset: lKrl }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 10.9);
+      tl.fromTo("#s8-dest-tj", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.36 }, 11.8);
+      tl.fromTo("#s8-dest-krl", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.36 }, 12.5);
+
+      var busTj = document.getElementById("s8-bus-tj");
+      var busKrl = document.getElementById("s8-bus-krl");
+      var steps = 60;
+      var easeB = gsap.parseEase("power2.inOut");
+      tl.set(busTj, { opacity: 1 }, 11.0);
+      tl.set(busKrl, { opacity: 1 }, 11.6);
+      for (var k = 0; k <= steps; k++) {
+        var u = easeB(k / steps);
+        var pT = bezPt([312, 150], [570, 150], [760, 64], [1072, 64], u);
+        var pK = bezPt([312, 150], [570, 150], [760, 236], [1072, 236], u);
+        tl.set(busTj, { x: pT.x, y: pT.y }, 11.0 + (2.1 * k) / steps);
+        tl.set(busKrl, { x: pK.x, y: pK.y }, 11.6 + (2.1 * k) / steps);
+      }
+
+      tl.fromTo("#s8-trotoar-bar", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 17.0);
+      tl.to("#s8-stage", { opacity: 0, x: -32, duration: 0.22, ease: "power3.in" }, 19.05);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-8-sdg9"] = tl;
+    })();
+  </script>
+</template>
