@@ -48,16 +48,45 @@ async function downloadFromKora(fileId, destPath) {
   return stats.size;
 }
 
-async function getAccessToken({ clientId, clientSecret, refreshToken }) {
+function resolveCredentials() {
+  const tokenJsonRaw = process.env.YOUTUBE_TOKEN_JSON?.trim();
+  if (tokenJsonRaw) {
+    let parsed;
+    try {
+      parsed = JSON.parse(tokenJsonRaw);
+    } catch (err) {
+      throw new Error(`Invalid JSON in YOUTUBE_TOKEN_JSON: ${err.message}`);
+    }
+    const clientId = parsed.client_id?.trim();
+    const clientSecret = parsed.client_secret?.trim() || "";
+    const refreshToken = parsed.refresh_token?.trim();
+    const tokenUri = parsed.token_uri?.trim() || "https://oauth2.googleapis.com/token";
+    if (!clientId || !refreshToken) {
+      throw new Error("YOUTUBE_TOKEN_JSON must contain client_id and refresh_token.");
+    }
+    return { clientId, clientSecret, refreshToken, tokenUri };
+  }
+
+  return {
+    clientId: requireEnv("YOUTUBE_CLIENT_ID"),
+    clientSecret: requireEnv("YOUTUBE_CLIENT_SECRET"),
+    refreshToken: requireEnv("YOUTUBE_REFRESH_TOKEN"),
+    tokenUri: "https://oauth2.googleapis.com/token",
+  };
+}
+
+async function getAccessToken({ clientId, clientSecret, refreshToken, tokenUri }) {
   console.log("[YouTube] Refreshing OAuth 2.0 access token...");
   const body = new URLSearchParams({
     client_id: clientId,
-    client_secret: clientSecret,
     refresh_token: refreshToken,
     grant_type: "refresh_token",
   });
+  if (clientSecret) {
+    body.set("client_secret", clientSecret);
+  }
 
-  const res = await fetch("https://oauth2.googleapis.com/token", {
+  const res = await fetch(tokenUri || "https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: body.toString(),
@@ -169,9 +198,7 @@ const DEFAULT_TAGS =
 
 async function main() {
   const koraFileId = requireEnv("KORA_FILE_ID");
-  const clientId = requireEnv("YOUTUBE_CLIENT_ID");
-  const clientSecret = requireEnv("YOUTUBE_CLIENT_SECRET");
-  const refreshToken = requireEnv("YOUTUBE_REFRESH_TOKEN");
+  const credentials = resolveCredentials();
 
   const title = process.env.YT_TITLE?.trim() || DEFAULT_TITLE;
   const description = process.env.YT_DESCRIPTION?.trim() || DEFAULT_DESCRIPTION;
@@ -185,7 +212,7 @@ async function main() {
   const tempFile = path.resolve("renders", `kora-${koraFileId}.mp4`);
   const fileSize = await downloadFromKora(koraFileId, tempFile);
 
-  const accessToken = await getAccessToken({ clientId, clientSecret, refreshToken });
+  const accessToken = await getAccessToken(credentials);
   const result = await uploadToYouTube({
     filePath: tempFile,
     fileSize,
