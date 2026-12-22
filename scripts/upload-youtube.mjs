@@ -147,17 +147,35 @@ async function appendSummary(lines) {
   await fsPromises.appendFile(summaryFile, `${lines.join("\n")}\n`, "utf8");
 }
 
+const DEFAULT_TITLE =
+  "Mobilitas Jakarta & Realita Transportasi Publik: Studi Kasus Mahasiswa Telkom University Jakarta";
+
+const DEFAULT_DESCRIPTION = `Benarkah pengguna kendaraan pribadi tidak peduli macet dan polusi Jakarta?
+Faktanya justru sebaliknya: dari survei kami terhadap 56 mahasiswa aktif Telkom University Jakarta, 70,8% pengguna kendaraan pribadi peduli polusi udara dan siap beralih ke transportasi umum — selama fasilitasnya memadai!
+
+Di kota dengan ~10,68 juta penduduk, pangsa pengguna transportasi publik Jakarta baru sekitar 10% dari target ideal 55% (ITDP Indonesia, 2024).
+
+Tim Penyusun — Kelompok 6 Telkom University Jakarta:
+• Fadhil Rabbani (110032600006)
+• Mutia Adila Alhusna (110032630003)
+• Salwaa Shafiyyah (110032600005)
+
+Sumber Data: ITDP Indonesia (2024) & Data Primer Survei 56 Mahasiswa Aktif Telkom University Jakarta
+
+@dcs_telu @telkomuniversity #SDGS12 #SDGs12 #kampusberdampak #Pancasila #TransportasiUmum #MobilitasJakarta #TelkomUniversityJakarta`;
+
+const DEFAULT_TAGS =
+  "pancasila,telkom university jakarta,dcs_telu,sdgs12,kampusberdampak,transportasi umum jakarta,mobilitas jakarta,transjakarta,krl commuter line,mrt jakarta,itdp indonesia 2024,sdg 9,sdg 13,sdg 17,kelompok 6";
+
 async function main() {
   const koraFileId = requireEnv("KORA_FILE_ID");
   const clientId = requireEnv("YOUTUBE_CLIENT_ID");
   const clientSecret = requireEnv("YOUTUBE_CLIENT_SECRET");
   const refreshToken = requireEnv("YOUTUBE_REFRESH_TOKEN");
 
-  const title =
-    process.env.YT_TITLE?.trim() ||
-    "Mobilitas Jakarta & Realita Transportasi Publik — Kelompok 6 Telkom University Jakarta";
-  const description = process.env.YT_DESCRIPTION ?? "";
-  const tags = (process.env.YT_TAGS || "")
+  const title = process.env.YT_TITLE?.trim() || DEFAULT_TITLE;
+  const description = process.env.YT_DESCRIPTION?.trim() || DEFAULT_DESCRIPTION;
+  const tags = (process.env.YT_TAGS?.trim() || DEFAULT_TAGS)
     .split(",")
     .map((t) => t.trim())
     .filter(Boolean);

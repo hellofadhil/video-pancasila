@@ -4,24 +4,25 @@ on:
   workflow_dispatch:
     inputs:
       kora_file_id:
-        description: "File ID di Kora Drive (dari response upload / dashboard)"
+        description: "File ID di Kora Drive"
         required: true
         type: string
+        default: "0bb3ff53-1172-47e1-9a02-e7e0e3480b4b"
       title:
         description: "Judul video YouTube (maks 100 karakter)"
         required: true
         type: string
-        default: "Mobilitas Jakarta & Realita Transportasi Publik — Kelompok 6 Telkom University Jakarta"
+        default: "Mobilitas Jakarta & Realita Transportasi Publik: Studi Kasus Mahasiswa Telkom University Jakarta"
       description:
-        description: "Deskripsi video YouTube"
+        description: "Opsional (kosongkan untuk memakai deskripsi lengkap multiline default)"
         required: false
         type: string
-        default: "Tugas Besar Pancasila — Kelompok 6 Telkom University Jakarta. Studi kasus mobilitas perkotaan, survei 56 mahasiswa aktif, perspektif Sila ke-2 & ke-5, serta langkah strategis SDG 9, 13, dan 17."
+        default: ""
       tags:
         description: "Tag dipisah koma"
         required: false
         type: string
-        default: "pancasila,telkom university jakarta,transportasi umum,jakarta,sdgs"
+        default: "pancasila,telkom university jakarta,dcs_telu,sdgs12,kampusberdampak,transportasi umum jakarta,mobilitas jakarta,transjakarta,krl commuter line,mrt jakarta,itdp indonesia 2024,sdg 9,sdg 13,sdg 17,kelompok 6"
       privacy_status:
         description: "Status privasi YouTube (app API baru bisa otomatis terkunci ke private)"
         required: true
